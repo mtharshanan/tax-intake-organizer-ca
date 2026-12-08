@@ -19,7 +19,8 @@
 ],
 "notes":["Ontario: you file one return with the CRA. Ontario tax (Form ON428) and the Ontario Trillium Benefit application (ON-BEN) are part of it.","The Ontario Trillium Benefit (energy and property tax credit, Northern Ontario energy credit and sales tax credit) is paid from July 2027 to June 2028 based on the 2026 return. Rent and property tax for your main home set the energy and property tax credit.","The Ontario Child Benefit, CARE credit, LIFT credit and Ontario Health Premium come from the return automatically; they need no extra forms beyond what the other sheets collect."],
 "screening":[
-{"id":"on_rent_tax","q":"Did you pay rent or property tax for your main home in Ontario in {tax_year}, live in a long-term care home or student residence, or live on a reserve?","sheet":"on","help":"Sets the Ontario energy and property tax credit in the Ontario Trillium Benefit."},
+{"id":"on_rent","q":"Did you pay rent for your main home in Ontario in {tax_year}, or live in a student residence or on a reserve?","sheet":"on","help":"Rent paid sets the Ontario energy and property tax credit in the Ontario Trillium Benefit."},
+{"id":"on_property_tax","q":"Did you own your main home in Ontario and pay property tax in {tax_year}, or live in a long-term care home?","sheet":"on","help":"Property tax and long-term care accommodation costs also count toward the Ontario energy and property tax credit."},
 {"id":"on_northern","q":"Did you live in Northern Ontario on December 31, {tax_year}?","sheet":"on","help":"Northern Ontario energy credit (Algoma, Cochrane, Kenora, Manitoulin, Nipissing, Parry Sound, Rainy River, Sudbury, Thunder Bay, Timiskaming)."},
 {"id":"on_seniors","q":"Are you or your spouse 70 or older with medical or home-care costs, or 65 or older and used public transit?","sheet":"on"}
 ],
@@ -71,9 +72,9 @@
 }
 ],
 "documents":[
-{"doc":"Rent receipts or landlord details (main home)","what":"Rent paid and landlord name for each Ontario address","from":"Landlord","needs":["on_rent_tax"],"folder":"property","match":["rent receipt","rent paid","rent statement","lease","ontario trillium","otb","on-ben","onben","energy and property"]},
-{"doc":"Property tax bill for your main home","what":"Final tax bill for the year","from":"Municipality","needs":["on_rent_tax"],"folder":"property","match":["property tax","tax bill","municipal tax","final tax bill","interim tax bill"]},
-{"doc":"Long-term care accommodation statement","what":"Amount paid for accommodation","from":"Long-term care home","needs":["on_rent_tax","on_seniors"],"folder":"property","match":["long-term care","long term care","ltc statement"]},
+{"doc":"Rent receipts or landlord details (main home)","what":"Rent paid and landlord name for each Ontario address","from":"Landlord","needs":["on_rent"],"folder":"property","match":["rent receipt","rent paid","rent statement","lease","ontario trillium","otb","on-ben","onben","energy and property"]},
+{"doc":"Property tax bill for your main home","what":"Final tax bill for the year","from":"Municipality","needs":["on_property_tax"],"folder":"property","match":["property tax","tax bill","municipal tax","final tax bill","interim tax bill"]},
+{"doc":"Long-term care accommodation statement","what":"Amount paid for accommodation","from":"Long-term care home","needs":["on_property_tax"],"folder":"property","match":["long-term care","long term care","ltc statement"]},
 {"doc":"Seniors' transit and home-care receipts","what":"Transit passes, home-care invoices","from":"Transit agency / provider","needs":["on_seniors"],"folder":"deductions","match":["presto","transit pass","home care","seniors transit"]}
 ]
 }
