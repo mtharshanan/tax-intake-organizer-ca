@@ -41,28 +41,34 @@ of this skill can't be read, stop and say so.
 If another reference and this file disagree, this file and `assistant-differences.md`
 win.
 
-## Step 1: Interview briefly
+## Step 1: Interview in short rounds
 
 **Joining an existing folder?** If the person says "open our tax folder" or that
 they're helping someone with their taxes, skip the interview and follow
 `references/helpers.md` ("Open our tax folder") with `assistant-differences.md`
 "Helpers". The organizer in the folder is the profile.
 
-Ask these together in one message, not one at a time:
+Ask in three or four short rounds, not one long list and not one question at a time. Use
+the assistant's tap-to-select choices where it has them (multi-select for "which of
+these apply?"); otherwise a short numbered list they can answer with numbers. Anything
+they don't pick means No; ask them to include anything they're not sure about too ("Not
+sure" keeps that section in). Ask follow-ups only for Yes or Not sure answers. If they
+say "just give me all the questions" or answer ahead, ask everything left in one
+message.
 
-1. Which **tax year**? (Default to the latest year in `config/federal/`.) Which
-   **province or territory** did they live in on December 31?
-2. **Marital status** on December 31 (single, married, common-law, separated,
-   divorced, widowed) and any change during the year.
-3. The **screening list** in `structure/screening.json`, in plain language, grouped:
-   household, income, home and deductions, savings, family, payments. A "which of these
-   apply to you?" list is fine. If the province has a module, add its `screening`
-   questions as a short group under its name. "Not sure" is a valid answer and keeps
-   that section in.
-4. **Counts** when the matching answer is Yes: rental properties, businesses run as a
-   sole proprietor, private corporations or partnerships they own part of, and rough
-   numbers of T4s, children and investment accounts.
-5. **Their preparer** (optional): name and email, and whether they use a client portal
+1. **Basics:** which **tax year** (default: the latest year in `config/federal/`);
+   **province or territory** on December 31; **marital status** on December 31 (single,
+   married, common-law, separated, divorced, widowed) and any change during the year;
+   the household questions in `structure/screening.json` (`life_events` through
+   `residency`), and how many children.
+2. **Income:** "Which of these apply?" with the income questions (`employment` through
+   `foreign`) in plain language. Then, for the Yes answers, the **counts**: rental
+   properties, businesses run as a sole proprietor, private corporations or partnerships
+   they own part of, and rough numbers of T4s and investment accounts.
+3. **Home, family, savings, payments:** the rest of the screening list the same way,
+   one group each, plus the province module's `screening` questions, if any, as a short
+   group under its name.
+4. **Their preparer** (optional): name and email, and whether they use a client portal
    (TaxDome, SmartVault, ShareFile, Canopy, their tax software's portal, or other).
 
 If they want a blank organizer to hand to clients, skip the interview and build with
