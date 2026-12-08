@@ -1,0 +1,82 @@
+{
+"province":"BC",
+"name":"British Columbia",
+"tax_year":2026,
+"values":[
+{"key":"bc_lowest_rate","label":"B.C. lowest tax rate (also the rate for B.C. credits)","value":0.056,"fmt":"percent","status":"verified","source":"B.C. Budget 2026 (up from 5.06%)"},
+{"key":"bc_bracket_1","label":"B.C. 5.60% rate up to","value":50363,"fmt":"currency","status":"verified","source":"taxtips.ca B.C. 2026 (indexed 2.2%); confirm with CRA Form BC428"},
+{"key":"bc_bracket_2","label":"B.C. 7.70% rate up to","value":100728,"fmt":"currency","status":"verified","source":"taxtips.ca B.C. 2026"},
+{"key":"bc_bracket_3","label":"B.C. 10.50% rate up to","value":115648,"fmt":"currency","status":"verified","source":"taxtips.ca B.C. 2026"},
+{"key":"bc_bracket_4","label":"B.C. 12.29% rate up to","value":140430,"fmt":"currency","status":"verified","source":"taxtips.ca B.C. 2026"},
+{"key":"bc_bracket_5","label":"B.C. 14.70% rate up to","value":190405,"fmt":"currency","status":"verified","source":"taxtips.ca B.C. 2026"},
+{"key":"bc_bracket_6","label":"B.C. 16.80% rate up to, 20.50% above","value":265545,"fmt":"currency","status":"verified","source":"taxtips.ca B.C. 2026"},
+{"key":"bc_bpa","label":"B.C. basic personal amount","value":13216,"fmt":"currency","status":"verified","source":"gov.bc.ca B.C. basic personal income tax credits (2026)"},
+{"key":"bc_age_amount","label":"B.C. age amount (65+), reduced above income of $44,119","value":5927,"fmt":"currency","status":"verified","source":"gov.bc.ca B.C. basic personal income tax credits (2026)"},
+{"key":"bc_tax_reduction_max","label":"B.C. tax reduction (low income): maximum, phased out from $25,570 to $44,952","value":690,"fmt":"currency","status":"verified","source":"B.C. Budget 2026 (from $575)"},
+{"key":"bc_renters_max","label":"B.C. renter's tax credit: maximum","value":400,"fmt":"currency","status":"verified","source":"gov.bc.ca renter's tax credit"},
+{"key":"bc_renters_threshold","label":"B.C. renter's tax credit: reduced by 2% of adjusted family income above","value":66189,"fmt":"currency","status":"verified","source":"gov.bc.ca renter's tax credit (zero at $86,189)"},
+{"key":"bc_reno_max","label":"B.C. home renovation credit (seniors, disability): 10% of expenses up to","value":10000,"fmt":"currency","status":"statutory","source":"gov.bc.ca home renovation tax credit; maximum credit $1,000"},
+{"key":"bc_volunteer_ff","label":"B.C. volunteer firefighter / search and rescue amount","value":6000,"fmt":"currency","status":"verified","source":"B.C. Budget 2026 (doubled from $3,000)"}
+],
+"notes":["British Columbia: you file one return with the CRA. B.C. tax (Form BC428) and B.C. credits (Form BC479: renter's credit, home renovation credit, training tax credit) are part of it.","B.C. brackets and credit amounts are frozen at 2026 levels for 2027 to 2030 (Budget 2026). The climate action tax credit ended in April 2025.","The B.C. family benefit and the B.C. tax reduction come from the return automatically; both spouses must file."],
+"screening":[
+{"id":"bc_rent","q":"Did you rent your home in B.C. for at least 6 months of {tax_year}?","sheet":"bc","help":"B.C. renter's tax credit, up to {bc_renters_max} for family income up to {bc_renters_threshold}."},
+{"id":"bc_renovation","q":"Did you (65 or older, or with a disability, or living with someone who is) pay for home changes that improve access or safety in {tax_year}?","sheet":"bc","help":"B.C. home renovation tax credit: 10% of up to {bc_reno_max}. Examples: grab bars, walk-in tub, ramp, stair lift."},
+{"id":"bc_training","q":"Did you complete a level of an apprenticeship program in B.C. in {tax_year}?","sheet":"bc","help":"B.C. training tax credit for apprentices (SkilledTradesBC programs)."}
+],
+"sheets":[
+{
+"id":"bc",
+"tab":"British Columbia",
+"title":"British Columbia Information",
+"intro":"What B.C. needs beyond the federal sheets: rent for the renter's credit and home accessibility work for the renovation credit.",
+"blocks":[
+{"type":"heading","text":"Rent for your home (renter's tax credit)"},
+{
+"type":"table",
+"id":"bc_rent",
+"rows":3,
+"total":true,
+"columns":[
+{"name":"Address","width":28},
+{"name":"Months rented in {tax_year}","kind":"number"},
+{"name":"Rent paid","kind":"currency"},
+{"name":"Landlord or company paid","width":24},
+{"name":"Landlord a relative?","kind":"choice","options":["No","Yes"],"width":12}
+]
+},
+{"type":"note","text":"Needs at least 6 months of rent in B.C. Rent to a spouse, parent, child or other relative, rent-to-own and campsite or pad fees don't count. Spouses claim on one return."},
+{"type":"heading","text":"Home renovations for seniors or people with disabilities"},
+{
+"type":"table",
+"id":"bc_reno",
+"rows":4,
+"total":true,
+"columns":[
+{"name":"What was done","width":30},
+{"name":"Date paid","kind":"date"},
+{"name":"Contractor or supplier","width":22},
+{"name":"GST number on receipt","width":16},
+{"name":"Amount","kind":"currency"}
+]
+},
+{"type":"note","text":"Changes that help someone 65 or older or with a disability live at home more safely: grab bars, walk-in tub, wider doors, ramp, stair lift. Regular upkeep doesn't count. Keep the receipts."},
+{"type":"heading","text":"Other B.C. items"},
+{
+"type":"fields",
+"rows":[
+{"label":"Apprenticeship level completed in {tax_year} (program and level)","help":"B.C. training tax credit."},
+{"label":"B.C. venture capital or mining exploration credits (certificate SBVC10 or Form T88)?","kind":"choice","options":["Yes","No"]},
+{"label":"B.C. political contributions (also on Donations)","kind":"currency"}
+]
+},
+{"type":"note","text":"The B.C. tax reduction, age amount and B.C. family benefit are worked out from the other sheets; nothing extra to enter."}
+]
+}
+],
+"documents":[
+{"doc":"Rent receipts or landlord details (B.C.)","what":"Rent paid, months and landlord for each B.C. address","from":"Landlord","needs":["bc_rent"],"folder":"property","match":["rent receipt","rent paid","rent statement","lease","tenancy agreement","renter"]},
+{"doc":"Home renovation receipts (B.C. seniors or disability)","what":"Contractor and supplier receipts with GST numbers","from":"Contractor / supplier","needs":["bc_renovation"],"folder":"deductions","match":["renovation","grab bar","stair lift","accessibility","bc479"]},
+{"doc":"Apprenticeship completion record","what":"Level completed and date","from":"SkilledTradesBC","needs":["bc_training"],"folder":"education","match":["apprentice","skilledtradesbc","itabc","training tax credit"]}
+]
+}

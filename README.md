@@ -6,8 +6,9 @@
 >   and registered-plan limits pages; each one shows its source and status on the
 >   workbook's Limits sheet. Values marked "verify" will be confirmed when the CRA
 >   publishes the 2026 forms in January.
-> - **Provinces:** Ontario is supported (Ontario Trillium Benefit rent and property tax,
->   Northern Ontario, long-term care, seniors' credits). Other provinces and territories
+> - **Provinces:** Ontario, British Columbia and Alberta are supported (Ontario Trillium
+>   Benefit rent and property tax, B.C. renter's and home renovation credits, Alberta
+>   notes). Other provinces and territories
 >   get a placeholder sheet for now; Quebec's placeholder reminds you that Quebec has its
 >   own return (TP-1) and RL slips.
 > - **Found a problem or a missing situation?** Please
@@ -68,6 +69,12 @@ It collects information. It does not calculate your tax or replace your preparer
   and long-term care, Northern Ontario energy credit, seniors care at home and seniors'
   transit credits, and Ontario political contributions. The CARE childcare credit, LIFT
   credit, Ontario Child Benefit and Health Premium come from the other sheets.
+- British Columbia: a B.C. sheet with rent for each address (renter's tax credit), home
+  accessibility renovations for seniors or people with disabilities (home renovation tax
+  credit), apprenticeship levels completed (training tax credit), venture capital or
+  mining credits, and B.C. political contributions.
+- Alberta: an Alberta sheet with political contributions, adoption expenses and the
+  caregiver amount. The Alberta child and family benefit comes from the return.
 - Other provinces and territories: a placeholder sheet for notes. Give the province of
   residence on December 31 as `province`.
 

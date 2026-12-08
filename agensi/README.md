@@ -58,8 +58,9 @@ To update it, rebuild the `.zip` and upload it as a new version of the same list
 > childcare, tuition (T2202), moving, home purchase or sale, instalments and last year's
 > Notice of Assessment, plus a slip and receipt checklist tailored to your answers.
 >
-> Federal and Ontario (Trillium Benefit rent and property tax, Northern Ontario,
-> seniors' credits) for tax year 2026. Other provinces get a notes sheet for now.
+> Federal, Ontario (Trillium Benefit rent and property tax, Northern Ontario, seniors'
+> credits), British Columbia (renter's and home renovation credits) and Alberta, for tax
+> year 2026. Other provinces get a notes sheet for now.
 >
 > Optional: set up a Tax folder (Google Drive, OneDrive, Dropbox, Box, iCloud Drive or
 > your computer), check your documents against the checklist by file name, invite a

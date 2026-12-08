@@ -18,7 +18,7 @@ Claude builds the workbook itself with the built-in `xlsx` skill, following
 - **Year-specific numbers** (limits, thresholds, due dates) live in
   `config/federal/<year>.json`. Supported years: whatever files exist there.
 - **Province sections** live in `config/provinces/<PR>/<year>.json`. 2026 module:
-  Ontario (ON). Any other province or territory gets a placeholder sheet; say so.
+  Ontario (ON), British Columbia (BC), Alberta (AB). Any other province or territory gets a placeholder sheet; say so.
   Quebec residents also file a Quebec return (TP-1); the placeholder says so.
 
 ## Step 1 — Interview briefly
@@ -38,9 +38,9 @@ Ask these together in one message, not one at a time:
 3. Run through the **screening list** in `structure/screening.json` in plain
    language, grouped: household, income, home and deductions, savings, family,
    payments. A quick "which of these apply to you?" list is fine. If the province has a
-   module (Ontario does), add its screening questions (`screening` in
-   `config/provinces/<PR>/<year>.json`, ids like `on_rent`) as a short "Ontario"
-   group. "Not sure" is a valid answer and keeps that section in.
+   module with screening questions (Ontario and B.C. do), add them (`screening` in
+   `config/provinces/<PR>/<year>.json`, ids like `on_rent`) as a short group named
+   for the province. "Not sure" is a valid answer and keeps that section in.
 4. **Counts** that size the workbook. Always ask these when the matching answer is Yes:
    - How many rental properties? (one column each on the Rental Property sheet)
    - How many businesses do they run as a sole proprietor? (one column each on
