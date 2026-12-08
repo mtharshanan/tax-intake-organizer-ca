@@ -81,6 +81,12 @@ change. See [docs/annual-update.md](docs/annual-update.md).
 The plugin is in the `plugins/tax-intake-organizer-ca/` folder of this repository.
 
 ```
+/plugin install tax-intake-organizer-ca --marketplace mtharshanan/tax-intake-organizer-ca
+```
+
+On Claude Code older than 2.1.275, add the marketplace first:
+
+```
 /plugin marketplace add mtharshanan/tax-intake-organizer-ca
 /plugin install tax-intake-organizer-ca@tax-intake-organizer-ca
 ```
