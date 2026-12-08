@@ -15,7 +15,7 @@ organizer. It started as a copy of the US organizer's harness.
 
 ```
 python3 dev/run_tests.py                       # everything (about 10 seconds)
-python3 dev/run_tests.py --provinces ON,BC     # only these (BC builds a placeholder)
+python3 dev/run_tests.py --provinces ON,MB     # only these (MB builds a placeholder)
 python3 dev/run_tests.py --keep out/           # keep the built workbooks to open them
 python3 dev/run_tests.py --no-recalc           # skip LibreOffice
 python3 dev/build_test_workbook.py --province ON --out "Test ON.xlsx"

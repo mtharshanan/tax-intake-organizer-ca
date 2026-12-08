@@ -22,6 +22,8 @@
 | RRSP, FHSA & TFSA | if `rrsp`, `fhsa`, `tfsa` | RRSP contributions, RRSP limit and HBP/LLP repayments from the Notice of Assessment, FHSA contributions with a limit check, TFSA activity |
 | Education & Childcare | if `childcare`, `tuition`, `resp` | Childcare providers, T2202 tuition and transfers, tuition carryforward, student loan interest, Canada training credit, RESP |
 | Ontario | if province is ON | Rent and property tax for each address (Ontario Trillium Benefit, ON-BEN), lump-sum choice, reserve, long-term care, Northern Ontario, seniors care at home and transit credits, Ontario political contributions. Defined in `config/provinces/ON/<year>.json` |
+| British Columbia | if province is BC | Rent for each address (renter's tax credit), home renovations for seniors or disability, apprenticeship levels, venture capital or mining credits, B.C. political contributions. Defined in `config/provinces/BC/<year>.json` |
+| Alberta | if province is AB | Political contributions, adoption expenses, caregiver amount. Defined in `config/provinces/AB/<year>.json` |
 | <Province name> | if a province without a module is set | Placeholder notes table (Quebec adds a note about the separate TP-1 return and RL slips) |
 | Payments & Prior Year | yes | Instalments by quarter, items from last year's Notice of Assessment (net income, refund, balance owing, carryforwards), CRA letters |
 | Questions for Preparer | yes | Free-form questions table |

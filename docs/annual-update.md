@@ -35,6 +35,12 @@ needs no code changes.
    Premium is not. Check the Ontario budget (spring) and Fall Economic Statement for
    changes to the Trillium Benefit (OEPTC, NOEC, sales tax credit), CARE, LIFT and the
    seniors' credits. Sources: CRA Form ON428 and ON-BEN for the year, ontario.ca.
+   British Columbia: brackets and credit amounts are frozen at 2026 levels for 2027 to
+   2030 (Budget 2026), so check only the renter's credit threshold, the tax reduction
+   and any budget changes. Sources: CRA Form BC428 and BC479, gov.bc.ca.
+   Alberta: brackets and amounts are indexed by the lesser of 2% and Alberta CPI; from
+   2027 the caregiver and infirm dependant amounts merge into one Alberta caregiver
+   credit. Sources: CRA Form AB428, alberta.ca personal income tax.
 7. Run `python3 dev/format_json.py`, then `python3 dev/run_tests.py`, which lints the
    files, builds a workbook for each province and checks every formula after a
    LibreOffice recalc (the `dev/` folder is a test harness, not part of the skill).
