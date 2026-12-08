@@ -26,8 +26,10 @@ the same way.
 
 Ask Claude for a tax organizer and it will:
 
-1. Ask a short set of screening questions (T4? investments? rental? kids? RRSP or FHSA?
-   donations? medical? moved?) and how many rental properties and businesses you have
+1. Ask a few short rounds of screening questions (T4? investments? rental? kids? RRSP or
+   FHSA? donations? medical? moved?), with tap-to-select choices where your app has them,
+   and how many rental properties and businesses you have. Prefer one list? Say "just
+   give me all the questions."
 2. Build a workbook with only the sheets that apply to you
 3. Generate a document checklist that updates as you change your answers
 4. Show the year's key numbers (RRSP and TFSA limits, FHSA, childcare limits, medical
@@ -103,7 +105,8 @@ On Claude Code older than 2.1.275, add the marketplace first:
 > "Make me a tax organizer for 2026. We're married, live in Toronto, rent our
 > apartment, have two kids in daycare, and I have a T4 and some RRSP contributions."
 
-Claude asks a short set of questions and builds the workbook with its built-in
+Claude asks three or four short rounds of questions (basics, income, then home, family
+and savings, then your preparer) and builds the workbook with its built-in
 spreadsheet skill. Nothing to install. Sheet links jump to the right tab in Excel, and in
 Google Sheets once the file is saved as a Google Sheet (File > Save as Google Sheets).
 

@@ -21,34 +21,40 @@ Claude builds the workbook itself with the built-in `xlsx` skill, following
   Ontario (ON), British Columbia (BC), Alberta (AB). Any other province or territory gets a placeholder sheet; say so.
   Quebec residents also file a Quebec return (TP-1); the placeholder says so.
 
-## Step 1 — Interview briefly
+## Step 1 — Interview in short rounds
 
 **Joining an existing folder?** If the person says "open our tax folder", says they're
 helping someone with their taxes, or pastes a link to a `Tax-<year>` folder that already
 has an organizer, skip the interview and follow `references/helpers.md` ("Open our tax
 folder"). The organizer in the folder is the profile.
 
-Ask these together in one message, not one at a time:
+Ask in three or four short rounds, not one long list and not one question at a time. Use
+the app's tap-to-select choices where it has them (multi-select for "which of these
+apply?"; split a long group into several questions if the app limits options per
+question); otherwise a short numbered list they can answer with numbers. Anything they
+don't pick means No; ask them to include anything they're not sure about too ("Not sure"
+keeps that section in). Ask follow-ups only for Yes or Not sure answers. If they say
+"just give me all the questions" or answer ahead, ask everything left in one message.
 
-1. Which **tax year**? (Default to the most recent year that has a config file.) Which
-   **province or territory** did they live in on December 31? (A Canadian return is
-   filed for that province; a move during the year is covered by the screening.)
-2. **Marital status** on December 31 (single, married, common-law, separated,
-   divorced, widowed) and any change during the year.
-3. Run through the **screening list** in `structure/screening.json` in plain
-   language, grouped: household, income, home and deductions, savings, family,
-   payments. A quick "which of these apply to you?" list is fine. If the province has a
-   module with screening questions (Ontario and B.C. do), add them (`screening` in
-   `config/provinces/<PR>/<year>.json`, ids like `on_rent`) as a short group named
-   for the province. "Not sure" is a valid answer and keeps that section in.
-4. **Counts** that size the workbook. Always ask these when the matching answer is Yes:
-   - How many rental properties? (one column each on the Rental Property sheet)
-   - How many businesses do they run as a sole proprietor? (one column each on
-     Self-Employment)
-   - How many private corporations or partnerships do they own part of? (one row each
-     on Corporations & Partnerships)
-   - Rough numbers of T4s, children and investment accounts (blank rows).
-5. **Your preparer** (optional): "Do you work with a tax preparer or accountant? Their name and
+1. **Basics:** which **tax year** (default: the most recent year with a config file);
+   **province or territory** on December 31 (a Canadian return is filed for that
+   province; a move during the year is covered by the screening); **marital status** on
+   December 31 (single, married, common-law, separated, divorced, widowed) and any change
+   during the year; the household questions in `structure/screening.json` (`life_events`
+   through `residency`), and how many children.
+2. **Income:** "Which of these apply?" with the income questions (`employment` through
+   `foreign`) in plain language. Then, for the Yes answers, the **counts** that size the
+   workbook:
+   - rental properties (one column each on the Rental Property sheet);
+   - businesses run as a sole proprietor (one column each on Self-Employment);
+   - private corporations or partnerships they own part of (one row each on
+     Corporations & Partnerships);
+   - rough numbers of T4s and investment accounts (blank rows).
+3. **Home, family, savings, payments:** the rest of the screening list the same way,
+   one group each, plus the province module's `screening` questions if it has any
+   (Ontario and B.C. do; `config/provinces/<PR>/<year>.json`, ids like `on_rent`) as a
+   short group named for the province.
+4. **Your preparer** (optional): "Do you work with a tax preparer or accountant? Their name and
    email help me tailor the handoff at the end." A name goes on the Start Here sheet; the
    email is kept in the profile only, for the share step. Also ask: "Do they use a client
    portal? (TaxDome, SmartVault, ShareFile, Canopy, their tax software's portal, or
