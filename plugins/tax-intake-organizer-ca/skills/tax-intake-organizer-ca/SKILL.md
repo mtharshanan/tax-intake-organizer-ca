@@ -39,7 +39,7 @@ Ask these together in one message, not one at a time:
    language, grouped: household, income, home and deductions, savings, family,
    payments. A quick "which of these apply to you?" list is fine. If the province has a
    module (Ontario does), add its screening questions (`screening` in
-   `config/provinces/<PR>/<year>.json`, ids like `on_rent_tax`) as a short "Ontario"
+   `config/provinces/<PR>/<year>.json`, ids like `on_rent`) as a short "Ontario"
    group. "Not sure" is a valid answer and keeps that section in.
 4. **Counts** that size the workbook. Always ask these when the matching answer is Yes:
    - How many rental properties? (one column each on the Rental Property sheet)
