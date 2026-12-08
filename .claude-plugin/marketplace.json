@@ -1,0 +1,16 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "tax-intake-organizer-ca",
+  "description": "Marketplace for the Canadian Tax Intake Organizer plugin: builds a personalized tax organizer workbook for your tax preparer.",
+  "owner": {"name": "mtharshanan", "url": "https://github.com/mtharshanan"},
+  "plugins": [
+    {
+      "name": "tax-intake-organizer-ca",
+      "source": "./plugins/tax-intake-organizer-ca",
+      "description": "Build a personalized Excel tax organizer with a slip and receipt checklist, for Canadian federal and provincial returns.",
+      "category": "productivity",
+      "author": {"name": "mtharshanan", "url": "https://github.com/mtharshanan"},
+      "homepage": "https://github.com/mtharshanan/tax-intake-organizer-ca"
+    }
+  ]
+}

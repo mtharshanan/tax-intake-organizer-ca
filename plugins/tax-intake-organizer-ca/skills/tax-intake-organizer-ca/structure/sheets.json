@@ -1,0 +1,788 @@
+{
+"_about":"Sheets of the federal organizer, in workbook order (province sheets are inserted before 'payments'). See references/build-workbook.md for how each block type is drawn. applies_if: the sheet is left out only when every listed screening answer is 'No'; no applies_if = always included.",
+"choice_lists":{"who":["You","Spouse","Joint"],"yesno":["Yes","No"]},
+"sheets":[
+{
+"id":"taxpayer",
+"tab":"Taxpayer Info",
+"title":"Taxpayer & Household Information",
+"intro":"Basic details for you and your spouse or common-law partner. Leave the Spouse column empty if you are single.",
+"blocks":[
+{"type":"heading","text":"Personal details"},
+{
+"type":"fields",
+"both":true,
+"rows":[
+{"label":"First name and middle initial","id":"first_name"},
+{"label":"Last name","id":"last_name"},
+{"label":"SIN (last 3 digits only)","help":"Give the full Social Insurance Number to your preparer through their secure portal, not in this file."},
+{"label":"Date of birth","kind":"date"},
+{"label":"Occupation"},
+{"label":"Phone"},
+{"label":"Email"},
+{"label":"Approved for the disability tax credit (Form T2201 on file)?","kind":"yesno"},
+{"label":"Canadian citizen?","kind":"yesno","help":"Citizens are asked whether Elections Canada may receive their name, address and date of birth."},
+{"label":"OK to share your information with Elections Canada?","kind":"yesno"},
+{"label":"Registered for CRA My Account?","kind":"yesno","help":"Lets your preparer download your slips with your authorization (Form AUT-01 or Represent a Client)."},
+{"label":"Direct deposit set up with the CRA?","kind":"yesno","help":"Give bank details to your preparer securely or set them up in CRA My Account, not in this file."}
+]
+},
+{"type":"heading","text":"Marital status and address"},
+{
+"type":"fields",
+"rows":[
+{"label":"Marital status on Dec 31, {tax_year}","kind":"choice","help":"Your preparer will confirm. Separated means living apart for 90 days or more because the relationship broke down.","id":"marital_status","options":["Single","Married","Common-law","Separated","Divorced","Widowed","Not sure"]},
+{"label":"Date of marriage, start of common-law, separation, divorce, or spouse's death (if in {tax_year})","kind":"date"},
+{"label":"Street address"},
+{"label":"City, province, postal code"},
+{"label":"Did your address change this year?","kind":"yesno"},
+{"label":"Province or territory of residence on Dec 31","id":"resident_province"},
+{"label":"Moved from another province this year? (which one and date)"},
+{"label":"Became a resident of Canada in {tax_year}? (date of arrival, country)"},
+{"label":"Left Canada in {tax_year}? (date of departure)"},
+{"label":"If new to Canada: world income for the part of the year before you arrived","kind":"currency","help":"Needed for the GST/HST credit and Canada child benefit, even though it isn't taxed."},
+{"label":"Owned foreign property when you left or arrived?","kind":"yesno"}
+]
+}
+]
+},
+{
+"id":"dependents",
+"tab":"Dependents",
+"title":"Children & Other Dependants",
+"applies_if":["dependents"],
+"intro":"List each child or relative you support. Children's names and dates of birth also set the Canada child benefit.",
+"blocks":[
+{
+"type":"table",
+"id":"deps",
+"rows":6,
+"columns":[
+{"name":"First and last name","width":24},
+{"name":"Relationship","width":14},
+{"name":"Date of birth","kind":"date"},
+{"name":"SIN last 3","width":10},
+{"name":"Lived with you all year?","kind":"yesno"},
+{"name":"Shared custody?","kind":"yesno"},
+{"name":"Their net income","kind":"currency"},
+{"name":"Disability tax credit approved?","kind":"yesno"},
+{"name":"Notes (custody arrangement, moved in or out)","width":28}
+]
+},
+{"type":"note","text":"A single parent (or one who is separated) may claim one child or relative as an eligible dependant. Shared custody affects who claims the child and how the Canada child benefit is split."},
+{"type":"heading","text":"Parents, grandparents and other relatives you support"},
+{
+"type":"table",
+"id":"other_deps",
+"rows":2,
+"columns":[
+{"name":"Name","width":24},
+{"name":"Relationship","width":14},
+{"name":"Date of birth","kind":"date"},
+{"name":"Lives with you?","kind":"yesno"},
+{"name":"Their net income","kind":"currency"},
+{"name":"Impairment or disability? (describe)","width":28}
+]
+}
+]
+},
+{
+"id":"employment",
+"tab":"Employment (T4)",
+"title":"Employment Income (T4 slips)",
+"applies_if":["employment","employment_expenses","educator_trades"],
+"intro":"One row per T4 slip. Copy the box numbers straight from the slip. Include every job, even short ones.",
+"blocks":[
+{
+"type":"table",
+"id":"t4",
+"rows":5,
+"total":true,
+"columns":[
+{"name":"Whose?","kind":"choice","width":9,"options":["You","Spouse"]},
+{"name":"Employer","width":22},
+{"name":"Box 14 Employment income","kind":"currency"},
+{"name":"Box 22 Income tax deducted","kind":"currency"},
+{"name":"Box 16 CPP contributions","kind":"currency"},
+{"name":"Box 16A CPP2 contributions","kind":"currency"},
+{"name":"Box 18 EI premiums","kind":"currency"},
+{"name":"Box 20 RPP contributions","kind":"currency"},
+{"name":"Box 44 Union dues","kind":"currency"},
+{"name":"Box 46 Charitable donations","kind":"currency"},
+{"name":"Box 52 Pension adjustment","kind":"currency"},
+{"name":"Box 10 Province of employment","width":10},
+{"name":"Other boxes and codes (e.g. code 40, 85, PSW earnings)","width":24}
+]
+},
+{"type":"heading","text":"Working from home and employment expenses"},
+{
+"type":"fields",
+"both":true,
+"rows":[
+{"label":"Days worked from home in {tax_year}","kind":"number"},
+{"label":"Got a T2200 or T2200S from your employer?","kind":"yesno","help":"Without one you can't claim home office or other employment expenses."},
+{"label":"Home office: work area square feet / total home square feet"},
+{"label":"Rent paid, or utilities and home insurance (renters) for the year","kind":"currency"},
+{"label":"Electricity, heat and water (if not in rent)","kind":"currency"},
+{"label":"Office supplies and phone you paid for work","kind":"currency"},
+{"label":"Vehicle used for work: km for work / total km"},
+{"label":"Union or professional dues not on your T4","kind":"currency"},
+{"label":"Worked as a personal support worker? (eligible earnings should show on your T4)","kind":"yesno","help":"New refundable credit of 5% of eligible earnings, up to {psw_credit_max}, for 2026 to 2030."}
+]
+},
+{"type":"heading","text":"Teachers, early childhood educators and tradespeople"},
+{
+"type":"fields",
+"both":true,
+"rows":[
+{"label":"School or child-care supplies you bought and weren't reimbursed for","kind":"currency","help":"Up to {educator_supplies_max} for an eligible educator."},
+{"label":"Tools bought for work as a tradesperson or apprentice mechanic","kind":"currency"},
+{"label":"Volunteer firefighter or search and rescue hours (200 or more?)","kind":"number","help":"The amount is {volunteer_ff_amount}."}
+]
+}
+]
+},
+{
+"id":"interest",
+"tab":"Interest & Dividends",
+"title":"Investment Income (T5, T3, T5013)",
+"applies_if":["investment_income","corporation"],
+"intro":"One row per slip, for non-registered accounts only. RRSP, RRIF, TFSA and FHSA accounts don't send these slips.",
+"blocks":[
+{"type":"heading","text":"T5: interest and dividends"},
+{
+"type":"table",
+"id":"t5",
+"rows":5,
+"total":true,
+"columns":[
+{"name":"Whose?","kind":"choice","width":9,"options":["You","Spouse","Joint"]},
+{"name":"Bank / payer","width":24},
+{"name":"Box 13 Interest","kind":"currency"},
+{"name":"Box 24 Eligible dividends (actual)","kind":"currency"},
+{"name":"Box 10 Other dividends (actual)","kind":"currency"},
+{"name":"Box 18 Capital gains dividends","kind":"currency"},
+{"name":"Box 15 Foreign income","kind":"currency"},
+{"name":"Box 16 Foreign tax paid","kind":"currency"},
+{"name":"Joint: your share %","kind":"number","width":10}
+]
+},
+{"type":"heading","text":"T3: trust and mutual fund income"},
+{
+"type":"table",
+"id":"t3",
+"rows":4,
+"total":true,
+"columns":[
+{"name":"Whose?","kind":"choice","width":9,"options":["You","Spouse","Joint"]},
+{"name":"Fund / trust","width":24},
+{"name":"Box 21 Capital gains","kind":"currency"},
+{"name":"Box 49 Eligible dividends (actual)","kind":"currency"},
+{"name":"Box 23 Other dividends (actual)","kind":"currency"},
+{"name":"Box 26 Other income","kind":"currency"},
+{"name":"Box 25 Foreign income","kind":"currency"},
+{"name":"Box 34 Foreign tax paid","kind":"currency"},
+{"name":"Box 42 Return of capital","kind":"currency"}
+]
+},
+{"type":"note","text":"T3 slips often arrive late in March. Joint accounts: income is usually reported by whoever contributed the money, not split 50/50 automatically."},
+{"type":"heading","text":"T5013: partnership income"},
+{
+"type":"table",
+"id":"t5013",
+"rows":2,
+"total":true,
+"columns":[
+{"name":"Whose?","kind":"choice","width":9,"options":["You","Spouse","Joint"]},
+{"name":"Partnership","width":24},
+{"name":"Business or rental income (loss)","kind":"currency"},
+{"name":"Capital gains (loss)","kind":"currency"},
+{"name":"Interest and dividends","kind":"currency"},
+{"name":"Other boxes (describe)","width":24}
+]
+},
+{"type":"heading","text":"Other investment questions"},
+{
+"type":"fields",
+"rows":[
+{"label":"Interest paid on money borrowed to invest (non-registered)","kind":"currency"},
+{"label":"Investment counsel or account fees (non-registered accounts only)","kind":"currency"},
+{"label":"Interest earned with no slip (under $50, private loans, foreign)","kind":"currency"}
+]
+}
+]
+},
+{
+"id":"investments",
+"tab":"Investments",
+"title":"Investment Sales, Crypto & Stock Options",
+"applies_if":["sold_investments","crypto","stock_options"],
+"intro":"Summarize each T5008 or broker gain/loss report. Your preparer will want the full statement, so this is a summary, not a replacement.",
+"blocks":[
+{"type":"heading","text":"Sales in non-registered accounts"},
+{
+"type":"table",
+"id":"sales",
+"rows":5,
+"total":true,
+"columns":[
+{"name":"Whose?","kind":"choice","width":9,"options":["You","Spouse","Joint"]},
+{"name":"Broker","width":22},
+{"name":"Proceeds of sale","kind":"currency"},
+{"name":"Adjusted cost base (ACB)","kind":"currency"},
+{"name":"Outlays and expenses (commissions)","kind":"currency"},
+{"name":"Gain or loss","kind":"currency"},
+{"name":"ACB from broker, your records, or unknown?","kind":"choice","width":14,"options":["Broker","My records","Unknown"]},
+{"name":"Superficial loss? (rebought within 30 days)","kind":"yesno"}
+]
+},
+{"type":"note","text":"T5008 slips often show the cost as blank or wrong, especially for shares moved between brokers or bought through a stock plan. Your preparer needs the adjusted cost base."},
+{"type":"heading","text":"Other investment questions"},
+{
+"type":"fields",
+"rows":[
+{"label":"Did you sell, trade, receive, or earn any crypto or other digital assets?","kind":"yesno"},
+{"label":"Crypto exchanges and wallets used"},
+{"label":"Exercised employee stock options or had RSUs vest? (T4 codes 38, 39, 41, 91)","kind":"yesno","help":"The benefit is on your T4; selling the shares later is a capital gain with a higher cost base."},
+{"label":"Sold other property (land, cottage, collectibles, shares of a private company)?"},
+{"label":"Net capital losses from earlier years (on your Notice of Assessment)","kind":"currency"},
+{"label":"Claimed the lifetime capital gains exemption before?","kind":"yesno","help":"Up to {lcge} for qualified small business shares and farm or fishing property."}
+]
+}
+]
+},
+{
+"id":"pension_income",
+"tab":"Pensions & Benefits",
+"title":"Pensions, Retirement Withdrawals & Government Benefits",
+"applies_if":["pension_income","ei_benefits"],
+"intro":"One row per slip: CPP or QPP, Old Age Security, pensions, RRSP, RRIF and FHSA withdrawals, EI and other benefits.",
+"blocks":[
+{
+"type":"table",
+"id":"pens",
+"rows":6,
+"total":true,
+"columns":[
+{"name":"Whose?","kind":"choice","width":9,"options":["You","Spouse"]},
+{"name":"Slip","kind":"choice","width":12,"options":["T4A(P)","T4A(OAS)","T4A","T4RSP","T4RIF","T4FHSA","T4E","T5007","RC62","RC210","Other"]},
+{"name":"Payer","width":22},
+{"name":"Amount (main income box)","kind":"currency"},
+{"name":"Income tax deducted","kind":"currency"},
+{"name":"Other boxes (e.g. OAS repayment, HBP)","width":24}
+]
+},
+{"type":"note","text":"Main income box: T4A(P) box 20, T4A(OAS) box 18, T4A box 016 or 018, T4RSP box 22 or 34, T4RIF box 16, T4E box 14, T5007 box 10."},
+{
+"type":"fields",
+"rows":[
+{"label":"Want to split eligible pension income with your spouse (Form T1032)?","kind":"choice","options":["Yes","No","Not sure"]},
+{"label":"RRSP or RRIF withdrawals under the Home Buyers' Plan or Lifelong Learning Plan?","kind":"yesno"},
+{"label":"Transferred a pension, RRSP or RRIF to another plan (no tax)?","kind":"yesno"},
+{"label":"CPP or QPP benefits for a child or a death benefit?","kind":"yesno"},
+{"label":"Repaid any EI or other benefits this year?","kind":"currency"}
+]
+}
+]
+},
+{
+"id":"self_employment",
+"tab":"Self-Employment",
+"title":"Self-Employment / Business (Form T2125)",
+"applies_if":["self_employed"],
+"intro":"One column per business you run as a sole proprietor. Partnerships and corporations go on the Corporations & Partnerships sheet.",
+"blocks":[
+{"type":"heading","text":"Business information"},
+{
+"type":"table",
+"id":"biz_info",
+"rows":0,
+"columns":[
+{"name":"Item","kind":"label","width":44},
+{"repeat":"businesses","default":1,"name":"Business {n}","width":18}
+],
+"labels":["Business name (or your name if none)","Whose business? (You / Spouse / Both, %)","What the business does (industry)","Fiscal period (usually Jan 1 to Dec 31)","Started, ended or changed in {tax_year}?","GST/HST registered? (Yes / No)","Platform or gig work? (Uber, DoorDash, Etsy, Airbnb ...)","Sent a T4A, T5018 or platform statement? (which)"]
+},
+{"type":"heading","text":"Income"},
+{
+"type":"table",
+"id":"biz_inc",
+"rows":0,
+"total":true,
+"columns":[
+{"name":"Item","kind":"label","width":44},
+{"repeat":"businesses","default":1,"name":"Business {n}","width":18,"kind":"currency"}
+],
+"labels":["Gross sales, commissions or fees (with or without a slip)","GST/HST collected (if included in sales)","Returns, discounts and refunds","Other business income (grants, subsidies)"]
+},
+{"type":"heading","text":"Expenses"},
+{
+"type":"table",
+"id":"t2125_exp",
+"rows":0,
+"total":true,
+"columns":[
+{"name":"Expense category","kind":"label","width":44},
+{"repeat":"businesses","default":1,"name":"Business {n}","width":18,"kind":"currency"}
+],
+"labels":["Advertising","Meals and entertainment (enter the full amount; 50% counts)","Insurance","Interest and bank charges","Business taxes, licences and memberships","Office expenses and software","Supplies","Legal, accounting and professional fees","Management and administration fees","Rent (business premises)","Repairs and maintenance","Salaries, wages and benefits paid","Subcontractors","Travel","Telephone and internet (business share)","Utilities (business premises)","Delivery, freight and fuel (not your car)","Cost of goods sold (purchases and inventory)","Other (describe on Questions sheet)"]
+},
+{"type":"heading","text":"Vehicle, home office and equipment"},
+{
+"type":"table",
+"id":"biz_vh",
+"rows":0,
+"columns":[
+{"name":"Item","kind":"label","width":44},
+{"repeat":"businesses","default":1,"name":"Business {n}","width":18}
+],
+"labels":["Vehicle: km driven for business","Vehicle: total km driven in the year","Vehicle: fuel, insurance, licence, repairs, parking (total)","Vehicle: lease payments or loan interest","Vehicle bought or sold this year (date, price)","Home office: work area / total area (sq ft)","Home: heat, electricity, insurance, maintenance (total)","Home: mortgage interest and property tax, or rent (total)","Equipment, computers or furniture bought (date, cost)"]
+},
+{"type":"note","text":"Capital purchases are claimed over several years as capital cost allowance (CCA). Your preparer needs last year's CCA schedule."},
+{"type":"heading","text":"CPP and EI for self-employed"},
+{
+"type":"fields",
+"rows":[
+{"label":"Opted into EI special benefits for self-employed people?","kind":"yesno"},
+{"label":"Already receiving CPP and under 70: elected to stop contributing (Form CPT30)?","kind":"yesno"}
+]
+}
+]
+},
+{
+"id":"entities",
+"tab":"Corporations & Partnerships",
+"title":"Private Corporations & Partnerships",
+"applies_if":["corporation"],
+"intro":"One row per company or partnership you own part of. The company files its own return (T2); this sheet covers what flows to your personal return.",
+"blocks":[
+{
+"type":"table",
+"id":"ent",
+"rows":2,
+"columns":[
+{"name":"Name","width":26},
+{"name":"Type","kind":"choice","width":14,"options":["Corporation (CCPC)","Partnership","Other"]},
+{"name":"Your ownership %","kind":"number","width":10},
+{"name":"Salary from it (on a T4)","kind":"currency"},
+{"name":"Dividends from it (on a T5)","kind":"currency"},
+{"name":"Partnership slip T5013 received?","kind":"yesno"},
+{"name":"Shareholder loan owed to or by you at year end?","width":22},
+{"name":"Sold or wound up this year?","kind":"yesno"},
+{"name":"Accountant for the company","width":20}
+],
+"rows_count":"business_entities"
+},
+{"type":"note","text":"Personal use of company cars, shareholder loans, or taxable benefits can change your personal return. Mention them on the Questions sheet."}
+]
+},
+{
+"id":"rental",
+"tab":"Rental Property",
+"title":"Rental Property (Form T776)",
+"applies_if":["rental"],
+"intro":"One column per property. Co-owners report their share; enter totals for the whole property and your share %.",
+"blocks":[
+{"type":"heading","text":"Property details and income"},
+{
+"type":"table",
+"id":"rent_info",
+"rows":0,
+"columns":[
+{"name":"Item","kind":"label","width":44},
+{"repeat":"rental_properties","default":2,"name":"Property {n}","width":18}
+],
+"labels":["Address","Type (house, condo, basement unit, room, short-term rental)","Your ownership share %","Co-owners (names)","Date bought and purchase price","Months rented in {tax_year}","Personal use % (you or family)","Gross rents received","Other income (parking, laundry)","Short-term rental: allowed by the city or province (licensed / registered)?"]
+},
+{"type":"note","text":"Expenses for a short-term rental that doesn't meet provincial or municipal licensing or registration rules can't be deducted."},
+{"type":"heading","text":"Expenses"},
+{
+"type":"table",
+"id":"rent_exp",
+"rows":0,
+"total":true,
+"columns":[
+{"name":"Item","kind":"label","width":44},
+{"repeat":"rental_properties","default":2,"name":"Property {n}","width":18,"kind":"currency"}
+],
+"labels":["Mortgage interest (not principal)","Property tax","Insurance","Condo fees","Repairs and maintenance","Utilities you paid","Property management fees","Advertising and tenant screening","Legal and accounting fees","Office and supplies","Travel to the property","Other (describe)"]
+},
+{"type":"heading","text":"Improvements and history"},
+{
+"type":"table",
+"id":"rent_hist",
+"rows":0,
+"columns":[
+{"name":"Item","kind":"label","width":44},
+{"repeat":"rental_properties","default":2,"name":"Property {n}","width":18}
+],
+"labels":["Improvements this year (what, date, cost): new roof, windows, renovation","Capital cost allowance (CCA) from last year's return (bring Form T776)","Sold this year? (date and price)","Changed use this year (started or stopped renting, moved in or out)?"]
+}
+]
+},
+{
+"id":"other_income",
+"tab":"Other Income & Foreign",
+"title":"Other Income, Support & Foreign Property",
+"applies_if":["other_income","foreign","support_paid"],
+"intro":"Income that isn't on the other sheets, support payments, and anything outside Canada.",
+"blocks":[
+{"type":"heading","text":"Other slips and income"},
+{
+"type":"table",
+"id":"other_inc",
+"rows":4,
+"total":true,
+"columns":[
+{"name":"Whose?","kind":"choice","width":9,"options":["You","Spouse"]},
+{"name":"Type","kind":"choice","width":18,"options":["T4A other income","T4A fees for services","Scholarship / bursary (T4A box 105)","RESP payments (T4A box 042)","Support received","Tips not on T4","Prize or award","Other"]},
+{"name":"Payer / description","width":24},
+{"name":"Amount","kind":"currency"},
+{"name":"Tax deducted","kind":"currency"}
+]
+},
+{"type":"heading","text":"Support payments"},
+{
+"type":"fields",
+"rows":[
+{"label":"Spousal support received","kind":"currency"},
+{"label":"Spousal support paid","kind":"currency"},
+{"label":"Child support paid or received (not taxable; for your preparer's records)","kind":"currency"},
+{"label":"Agreement or court order dated (bring a copy if new or changed)","kind":"date"}
+]
+},
+{"type":"heading","text":"Foreign income and property"},
+{
+"type":"table",
+"id":"foreign",
+"rows":3,
+"total":true,
+"columns":[
+{"name":"Whose?","kind":"choice","width":9,"options":["You","Spouse","Joint"]},
+{"name":"Country","width":14},
+{"name":"Type (pension, rent, interest, salary, account)","width":26},
+{"name":"Income in Canadian dollars","kind":"currency"},
+{"name":"Foreign tax paid (CAD)","kind":"currency"}
+]
+},
+{
+"type":"fields",
+"rows":[
+{"label":"Total cost of foreign property (accounts, shares, real estate not for personal use) at its highest in {tax_year}","kind":"currency","help":"Above {foreign_property_limit} needs Form T1135. Shares of foreign companies held at a Canadian broker count."},
+{"label":"US or other foreign tax return filed for {tax_year}?","kind":"yesno"},
+{"label":"Inherited or received a gift from outside Canada?","kind":"yesno"}
+]
+}
+]
+},
+{
+"id":"home",
+"tab":"Home & Moving",
+"title":"Home Purchase or Sale, Accessibility & Moving",
+"applies_if":["home_sale","home_buy","moving"],
+"intro":"Buying or selling a home, renovations that qualify for credits, and moving expenses.",
+"blocks":[
+{"type":"heading","text":"Home sold or use changed"},
+{
+"type":"fields",
+"rows":[
+{"label":"Address of property sold"},
+{"label":"Date bought and purchase price"},
+{"label":"Date sold and sale price"},
+{"label":"Selling costs (commission, legal)","kind":"currency"},
+{"label":"Was it your principal residence for every year you owned it?","kind":"choice","help":"The sale must still be reported with Schedule 3 and Form T2091, even when no tax is owed.","options":["Yes","No","Not sure"]},
+{"label":"Owned it less than 12 months?","kind":"yesno","help":"The gain may be taxed as business income under the property flipping rule unless an exception applies."}
+]
+},
+{"type":"heading","text":"Buying a home"},
+{
+"type":"fields",
+"both":true,
+"rows":[
+{"label":"Bought your first home in {tax_year}? (date and address)","help":"First-time home buyers' amount: {home_buyers_amount}."},
+{"label":"Withdrew from your RRSP under the Home Buyers' Plan? (amount)","kind":"currency"},
+{"label":"Made a qualifying FHSA withdrawal?","kind":"yesno"}
+]
+},
+{"type":"heading","text":"Accessibility and multigenerational renovations"},
+{
+"type":"table",
+"id":"reno",
+"rows":3,
+"total":true,
+"columns":[
+{"name":"Work done","width":28},
+{"name":"Contractor","width":20},
+{"name":"Date paid","kind":"date"},
+{"name":"Amount paid","kind":"currency"},
+{"name":"For whom (senior 65+, disability)","width":22},
+{"name":"Accessibility, multigenerational suite, or both?","kind":"choice","width":16,"options":["Accessibility","Multigenerational","Both"]}
+]
+},
+{"type":"note","text":"Home accessibility expenses up to {home_access_max} a year; a secondary unit for a senior or adult with a disability up to {mhrtc_max}. From 2026 an expense can't count as both medical and accessibility."},
+{"type":"heading","text":"Moving expenses"},
+{
+"type":"fields",
+"rows":[
+{"label":"Date of move"},
+{"label":"Distance closer to new work or school (km)","kind":"number"},
+{"label":"Moving company, truck rental, packing","kind":"currency"},
+{"label":"Travel: km driven, meals, hotel on the way"},
+{"label":"Selling costs of old home, or lease cancellation","kind":"currency"},
+{"label":"Legal fees and land transfer tax on new home (if old home sold)","kind":"currency"},
+{"label":"Income earned at the new location","kind":"currency"}
+]
+}
+]
+},
+{
+"id":"charity",
+"tab":"Donations",
+"title":"Charitable Donations & Political Contributions",
+"applies_if":["charity"],
+"intro":"One row per official receipt. Donations by you and your spouse can be combined on one return.",
+"blocks":[
+{
+"type":"table",
+"id":"don",
+"rows":8,
+"total":true,
+"columns":[
+{"name":"Whose?","kind":"choice","width":9,"options":["You","Spouse"]},
+{"name":"Charity","width":28},
+{"name":"Date","kind":"date"},
+{"name":"Amount on official receipt","kind":"currency"},
+{"name":"Cash or gift in kind?","kind":"choice","width":12,"options":["Cash","In kind","Securities"]},
+{"name":"Receipt in hand?","kind":"yesno"}
+]
+},
+{"type":"note","text":"Credit: {donation_low_rate} of the first $200 federally and 29% above. Gifts of publicly traded shares straight to a charity avoid tax on the gain. Donations on your T4 box 46 count too."},
+{
+"type":"fields",
+"rows":[
+{"label":"Donations carried forward from earlier years (unused, up to 5 years)","kind":"currency"},
+{"label":"Federal political contributions","kind":"currency"},
+{"label":"Provincial or territorial political contributions","kind":"currency"}
+]
+}
+]
+},
+{
+"id":"health",
+"tab":"Medical & Disability",
+"title":"Medical Expenses, Disability & Caregiving",
+"applies_if":["medical","infirm_dependant"],
+"intro":"Medical costs for you, your spouse and your children under 18, from any 12-month period ending in {tax_year}. Only the part above 3% of net income (at most {medical_threshold}) counts.",
+"blocks":[
+{
+"type":"table",
+"id":"med",
+"rows":10,
+"total":true,
+"columns":[
+{"name":"Patient","width":16},
+{"name":"Paid to (provider, pharmacy, plan)","width":26},
+{"name":"Type","kind":"choice","width":16,"options":["Prescriptions","Dental","Vision","Paramedical","Private health premiums","Hospital","Travel for care","Attendant care","Other"]},
+{"name":"Date paid","kind":"date"},
+{"name":"Amount paid","kind":"currency"},
+{"name":"Reimbursed by insurance","kind":"currency"}
+]
+},
+{"type":"note","text":"Health plan premiums you paid yourself (including through payroll) count. Premiums your employer paid don't. For relatives 18 or older you support, list their costs separately."},
+{
+"type":"fields",
+"rows":[
+{"label":"Travelled 40 km or more for medical care not available nearby? (trips, km)"},
+{"label":"Out-of-country medical costs not reimbursed","kind":"currency"}
+]
+},
+{"type":"heading","text":"Disability and caregiving"},
+{
+"type":"fields",
+"rows":[
+{"label":"Who has an approved disability tax credit (Form T2201)?"},
+{"label":"New T2201 sent to the CRA this year?","kind":"yesno"},
+{"label":"Caring for a dependant with an impairment? (name, relationship)"},
+{"label":"Registered disability savings plan (RDSP)?","kind":"yesno"}
+]
+}
+]
+},
+{
+"id":"savings",
+"tab":"RRSP, FHSA & TFSA",
+"title":"RRSP, FHSA & TFSA",
+"applies_if":["rrsp","fhsa","tfsa"],
+"intro":"Contributions and withdrawals. Workplace pension contributions are already on your T4 (box 20).",
+"blocks":[
+{"type":"heading","text":"RRSP contributions (March 3, 2026 to {rrsp_deadline})"},
+{
+"type":"table",
+"id":"rrsp",
+"rows":5,
+"total":true,
+"columns":[
+{"name":"Whose?","kind":"choice","width":9,"options":["You","Spouse"]},
+{"name":"Institution","width":22},
+{"name":"Date","kind":"date"},
+{"name":"Amount","kind":"currency"},
+{"name":"Spousal RRSP?","kind":"yesno"},
+{"name":"Receipt in hand?","kind":"yesno"}
+]
+},
+{"type":"note","text":"Contributions from January 1 to March 2, 2026 were on last year's receipts; include them only if you didn't deduct them on your 2025 return."},
+{
+"type":"fields",
+"both":true,
+"rows":[
+{"label":"RRSP deduction limit for 2026 (from your 2025 Notice of Assessment)","kind":"currency","id":"rrsp_room"},
+{"label":"Unused RRSP contributions from earlier years","kind":"currency"},
+{"label":"Home Buyers' Plan or Lifelong Learning Plan repayment due for 2026","kind":"currency"}
+]
+},
+{"type":"heading","text":"First Home Savings Account (FHSA)"},
+{
+"type":"fields",
+"both":true,
+"rows":[
+{"label":"FHSA contributions in {tax_year}","kind":"currency","id":"fhsa_contrib"},
+{"label":"Check against annual limit","kind":"formula","help":"{fhsa_annual} a year, {fhsa_lifetime} lifetime; up to {fhsa_annual} of unused room carries forward.","formula":"=IF({fhsa_contrib}>Y_fhsa_annual*2,\"Over the limit, ask preparer\",IF({fhsa_contrib}>Y_fhsa_annual,\"OK only with carried-forward room\",\"OK\"))"},
+{"label":"Transfers from RRSP to FHSA","kind":"currency"},
+{"label":"FHSA withdrawals (qualifying home purchase or not)","kind":"currency"},
+{"label":"Opened the FHSA in (year)","kind":"number"}
+]
+},
+{"type":"heading","text":"Tax-Free Savings Account (TFSA)"},
+{
+"type":"fields",
+"both":true,
+"rows":[
+{"label":"TFSA contributions in {tax_year}","kind":"currency"},
+{"label":"TFSA withdrawals in {tax_year}","kind":"currency"},
+{"label":"Your TFSA room on Jan 1 (CRA My Account)","kind":"currency","help":"The annual limit is {tfsa_limit}. Withdrawals come back as room next year."}
+]
+}
+]
+},
+{
+"id":"education",
+"tab":"Education & Childcare",
+"title":"Childcare, Tuition, Student Loans & RESP",
+"applies_if":["childcare","tuition","resp"],
+"intro":"Childcare so you can work or study, and education costs for you, your spouse and your children.",
+"blocks":[
+{"type":"heading","text":"Childcare"},
+{
+"type":"table",
+"id":"care",
+"rows":5,
+"total":true,
+"columns":[
+{"name":"Child","width":16},
+{"name":"Provider (daycare, nanny, camp)","width":26},
+{"name":"Type","kind":"choice","width":14,"options":["Daycare","Nanny","Before/after school","Day camp","Overnight camp","Boarding school","Other"]},
+{"name":"Weeks","kind":"number"},
+{"name":"Amount paid","kind":"currency"},
+{"name":"Receipt shows provider's SIN or business number?","kind":"yesno"}
+]
+},
+{"type":"note","text":"Limits per child: {childcare_under7} under 7, {childcare_7to16} aged 7 to 16, {childcare_disabled} with a disability. Usually the lower-income spouse claims it. Overnight camps and boarding schools have weekly limits."},
+{"type":"heading","text":"Tuition (T2202) and student loans"},
+{
+"type":"table",
+"id":"tuition",
+"rows":3,
+"total":true,
+"columns":[
+{"name":"Student","width":16},
+{"name":"School","width":24},
+{"name":"T2202 tuition (box 23 or 26)","kind":"currency"},
+{"name":"Months part-time","kind":"number"},
+{"name":"Months full-time","kind":"number"},
+{"name":"Transfer to parent or spouse?","kind":"yesno"}
+]
+},
+{
+"type":"fields",
+"both":true,
+"rows":[
+{"label":"Unused tuition from earlier years (on your Notice of Assessment)","kind":"currency"},
+{"label":"Interest paid on government student loans (Canada or provincial)","kind":"currency"},
+{"label":"Canada training credit limit (on your Notice of Assessment)","kind":"currency"},
+{"label":"Exam fees for a professional or trade certification","kind":"currency"}
+]
+},
+{"type":"note","text":"A student can transfer up to {tuition_transfer_max} of current-year tuition to a parent, grandparent or spouse."},
+{"type":"heading","text":"RESP"},
+{
+"type":"fields",
+"rows":[
+{"label":"RESP contributions in {tax_year} (not deductible; for grant tracking)","kind":"currency"},
+{"label":"Educational assistance payments received by a student (T4A box 042)","kind":"currency"},
+{"label":"Plan closed or money returned to you?","kind":"yesno"}
+]
+}
+]
+},
+{
+"id":"payments",
+"tab":"Payments & Prior Year",
+"title":"Instalments & Prior-Year Information",
+"intro":"Tax you paid toward {tax_year}, plus items from your 2025 Notice of Assessment.",
+"blocks":[
+{"type":"heading","text":"Instalments paid for {tax_year}"},
+{
+"type":"table",
+"id":"est",
+"rows":0,
+"total":true,
+"columns":[
+{"name":"Instalment (due date)","kind":"label","width":30},
+{"name":"Date paid","kind":"date"},
+{"name":"Amount","kind":"currency"}
+],
+"labels":["Q1 ({due_1})","Q2 ({due_2})","Q3 ({due_3})","Q4 ({due_4})","Other payments toward {tax_year}"]
+},
+{"type":"heading","text":"From your 2025 Notice of Assessment"},
+{
+"type":"fields",
+"both":true,
+"rows":[
+{"label":"Net income (line 23600) last year","kind":"currency","help":"Your preparer uses it to compare years."},
+{"label":"Refund or balance owing last year","kind":"currency"},
+{"label":"Balance still owing to the CRA (any year)","kind":"currency"},
+{"label":"Carryforwards (tuition, capital losses, donations, RRSP) shown on the notice"},
+{"label":"New preparer this year? (bring last year's return and notice)","kind":"yesno"}
+]
+},
+{"type":"heading","text":"Notices and other questions"},
+{
+"type":"fields",
+"rows":[
+{"label":"CRA letters, reassessments or review requests (describe, bring copies)"},
+{"label":"Any year's return not filed?","kind":"yesno"},
+{"label":"Any identity theft or fraud issues with the CRA?","kind":"yesno"}
+]
+}
+]
+},
+{
+"id":"questions",
+"tab":"Questions for Preparer",
+"title":"Questions & Notes for Your Preparer",
+"intro":"Anything you're unsure about, big life changes, or plans for next year.",
+"blocks":[
+{
+"type":"table",
+"id":"qs",
+"rows":12,
+"columns":[
+{"name":"Topic","width":22},
+{"name":"Question or note","width":70},
+{"name":"Answer (preparer)","width":40}
+]
+}
+]
+}
+]
+}
