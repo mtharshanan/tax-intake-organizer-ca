@@ -46,10 +46,10 @@ like this:
    answer is `Yes`, `Not sure`, or unanswered.
 2. **Subfolders**: every `folders.json` folder that holds at least one needed document
    (by the document's `folder` id), plus `unsorted`, in `folders.json` order.
-3. **Start files**: the workbook name is `start_files.workbook` with `{year}` and
-   `{household_name}` filled in (remove `\ / : * ? " < > |` from the name), or
-   `start_files.workbook_no_name` if there's no household name. The guide is
-   `start_files.guide`; its text is `guide_template.lines` joined with newlines, with
+3. **Start files**: the workbook name is the `workbook` entry of `start_files` with `{year}` and
+   `{household_name}` filled in (remove characters that file names can't hold: slashes, colon, asterisk, question mark, quotes, angle brackets, vertical bar), or
+   the `workbook_no_name` entry of `start_files` if there's no household name. The guide is
+   the `guide` entry of `start_files`; its text is the `lines` of `guide_template` joined with newlines, with
    `{year}`, `{household_name}`, `{workbook}` filled in, the "Prepared for" line dropped
    when there's no name, and `{folder_lines}` replaced by one line per subfolder:
    `  <name>: <holds>`.
@@ -118,25 +118,22 @@ alone; never overwrite.
 
 **Google Drive or OneDrive** (Google Drive or Microsoft 365 connector)
 
-1. Find the parent folder by name (Drive: search `mimeType =
-   'application/vnd.google-apps.folder'` and `title contains '<name>'`; OneDrive: folder
-   search, noting drive id and item id), or use the root (`root` in Drive). Confirm with
-   the person if there's more than one match.
-2. Create `Tax-<year>`, then each subfolder, reusing any that exist (Drive: mime type
-   `application/vnd.google-apps.folder` with the parent id; OneDrive: one level per call,
-   conflict behavior `fail`, then look up and reuse).
-3. Upload into the `Tax-<year>` folder itself: the organizer `.xlsx` under the START
-   HERE name, and the guide as `start_files.guide` with the guide text as content (and
-   optionally each "What goes here" text). Drive: content type
-   `application/vnd.openxmlformats-officedocument.spreadsheetml.sheet` for the
-   organizer, `text/plain` for text files, `disableConversionToGoogleType: true`, so
-   both stay Excel and .txt. OneDrive: base64 (well under its 1 MB upload limit); never
-   `replace` an existing file without asking.
-4. Drive only: if the person prefers a Google Sheet, upload the organizer with
-   conversion on and tell them conditional colors and some data validation may look
-   different. Either way, the Start Here and Screening links jump to tabs only in Excel
-   or a converted Google Sheet, not an `.xlsx` opened directly in Google Sheets
-   (`build-workbook`, "Internal links"); the Files Received links work in both.
+1. Find the parent folder by name with the connector's search, limited to folders (on
+   OneDrive, note the drive and item ids), or use the top of their Drive or OneDrive.
+   Confirm with the person if there's more than one match.
+2. Create `Tax-<year>`, then each subfolder inside it, reusing any that already exist
+   (OneDrive creates one level per call; if a folder exists, look it up and reuse it).
+3. Save into the `Tax-<year>` folder itself: the organizer under the START HERE name,
+   and the guide (named by the `guide` entry of `start_files`) with the guide text as its content (and
+   optionally each "What goes here" text). On Drive, turn Google conversion off so the
+   organizer stays an Excel file and the guide stays a plain text file. On OneDrive,
+   send the file content encoded as the connector asks (the organizer is well under its
+   size limit). Never replace an existing file without asking.
+4. Drive only: if the person prefers a Google Sheet, save the organizer with conversion
+   on and tell them conditional colors and some data validation may look different.
+   Either way, the Start Here and Screening sheet names jump to their tabs only in Excel
+   or a converted Google Sheet, not in an Excel file opened directly in Google Sheets
+   (`build-workbook`, "Internal links"); the Files Received entries work in both.
 
 Give the person a link to the new folder and tell them to open the READ ME FIRST guide
 and the START HERE workbook at the top of it.
