@@ -94,10 +94,10 @@ Two rules that have caused real bugs:
   with the name always in single quotes (apostrophes doubled) and no `#`. This jumps to
   the tab in Excel and in a converted Google Sheet (an `.xlsx` opened directly in Google
   Sheets doesn't follow any tab link; tell Sheets users to use File > Save as Google
-  Sheets). Never the plain string `"#'<tab>'!A1"` (Google
+  Sheets). Never a plain text link to the tab (Google
   Sheets shows the name but the click goes nowhere) or a `HYPERLINK()` formula.
-- **File links** on Files Received are web addresses: the plain string
-  `cell.hyperlink = "<URL>"` is right there.
+- **File links** on Files Received point outside the workbook: setting the file's
+  web view link directly as the hyperlink is right there.
 - **Optional value fields:** in the year files, every value has `key`, `label` and
   `value`, but `fmt`, `status` and `source` may be missing. No `fmt` = write the value
   as is; no `status` or `source` = leave the cell blank. Never index them directly.
