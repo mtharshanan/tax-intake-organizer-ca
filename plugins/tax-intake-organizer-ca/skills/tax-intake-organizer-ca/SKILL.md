@@ -161,13 +161,12 @@ If yes, follow `references/document-folder.md`. In short:
    `references/document-folder.md` Step D. Report Received / Missing, files in the wrong
    folder, duplicates, wrong-year files, and unrecognised files, and tick off the
    checklist in the organizer. Then refresh the **Files Received** sheet: one row per
-   file with a link to it (Drive `https://drive.google.com/file/d/<id>/view`, the
-   OneDrive web URL, or a relative path for a local folder), its folder and created
+   file with a link to it (the Drive or OneDrive web view link, or a relative path for a local folder), its folder and created
    date. Keep the person's notes and hand-set Have it? values, add new files, and mark
    vanished files in Notes instead of deleting rows. Tell the person the links only open
    for people who have access to the folder.
 
-**Privacy:** match by file and folder names only. Never open, download, or read an
+**Privacy:** match by file and folder names only. Never open, copy, or read an
 uploaded document unless the person explicitly agrees after you ask, and then report
 only the form type. Files Received holds names, folder paths, links and created dates
 only, never anything read from a document. Never copy numbers, names, SINs or account numbers out of a

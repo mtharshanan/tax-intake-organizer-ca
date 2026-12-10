@@ -23,7 +23,7 @@
 {"label":"Approved for the disability tax credit (Form T2201 on file)?","kind":"yesno"},
 {"label":"Canadian citizen?","kind":"yesno","help":"Citizens are asked whether Elections Canada may receive their name, address and date of birth."},
 {"label":"OK to share your information with Elections Canada?","kind":"yesno"},
-{"label":"Registered for CRA My Account?","kind":"yesno","help":"Lets your preparer download your slips with your authorization (Form AUT-01 or Represent a Client)."},
+{"label":"Registered for CRA My Account?","kind":"yesno","help":"Lets your preparer get your slips from the CRA with your authorization (Form AUT-01 or Represent a Client)."},
 {"label":"Direct deposit set up with the CRA?","kind":"yesno","help":"Give bank details to your preparer securely or set them up in CRA My Account, not in this file."}
 ]
 },

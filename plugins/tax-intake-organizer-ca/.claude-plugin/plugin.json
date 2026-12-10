@@ -1,7 +1,7 @@
 {
   "name": "tax-intake-organizer-ca",
   "description": "Build a personalized Canadian tax organizer: an Excel intake workbook that collects everything a tax preparer needs for a T1 return (T4, T4A, T5, T3, T5008 slips, pensions and benefits, self-employment, rentals, RRSP, FHSA and TFSA, donations, medical, childcare, tuition, moving, last year's Notice of Assessment) with a document checklist, for federal and provincial returns (Ontario with the Trillium Benefit, British Columbia, Alberta). Optionally sets up a Tax-<year> folder in Google Drive, OneDrive, Dropbox, Box, iCloud Drive or a local folder and crosschecks uploaded documents against the checklist. Say \"add a helper\" to share the folder with a spouse or family member who helps gather documents, and \"share with my preparer\" to send your preparer a one-page summary and the folder, or an upload list for their client portal.",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "author": {
     "name": "mtharshanan",
     "url": "https://github.com/mtharshanan"

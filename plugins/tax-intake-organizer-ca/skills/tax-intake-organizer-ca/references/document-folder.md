@@ -61,7 +61,7 @@ like this:
 ## Privacy rules (always)
 
 - **Names only by default.** Match documents by file name and folder. Do not open, read,
-  download or preview any document the person uploads.
+  copy or preview any document the person uploads.
 - **Content check is opt-in.** Only if a file can't be recognised from its name, offer
   to look inside. Ask first, in plain words: "I can open the unrecognised files to read
   the form number on the first page. I won't copy any numbers or names from them. OK?"
@@ -104,13 +104,12 @@ Work out the plan as described under "Folder layout" above.
 
 **Local folder** (file access to the parent folder; also a Dropbox, Box or iCloud Drive folder)
 
-For a synced service, find its folder: Dropbox in `~/Dropbox` or
-`~/Library/CloudStorage/Dropbox*`; Box in `~/Box` or `~/Library/CloudStorage/Box-Box`;
-iCloud Drive in `~/Library/Mobile Documents/com~apple~CloudDocs` (Mac) or
-`~/iCloudDrive` (Windows). Ask if none or several match, then ask for access to that
+For a synced service, find its folder: the Dropbox, Box or iCloud Drive folder in the
+person's home folder, or under the Mac's cloud storage folder in the user Library
+(iCloud Drive on a Mac is under Mobile Documents). Ask if none or several match, then ask for access to that
 folder. Tell them files they add from the phone app or website sync here, and to keep
-`Tax-<year>` downloaded (Dropbox "Make available offline", Box "Make available offline",
-iCloud "Keep Downloaded"), or the organizer can't be updated after a check.
+`Tax-<year>` stored on the computer (Dropbox "Make available offline", Box "Make available offline",
+iCloud "Keep on this device"), or the organizer can't be updated after a check.
 
 Create `Tax-<year>` under the parent, then each planned subfolder. Write the guide file
 and save the organizer in the `Tax-<year>` root under the START HERE name, and a
@@ -157,18 +156,17 @@ Tell the person, briefly:
 ## Step D: Crosscheck
 
 **1. List the files** (names, folders, sizes, created dates, web links and who added
-each file, only; never download or read content):
+each file, only; never copy or read content):
 
 - Local folder (synced ones too): list every file under `Tax-<year>`, as paths relative
   to it. An online-only placeholder still counts as received.
-- Google Drive: list each subfolder (search `parentId = '<subfolder id>'`, content
-  snippets excluded) and the root. Keep each file's id (link:
-  `https://drive.google.com/file/d/<id>/view`), created time, and owner display name
-  and email when the listing has them (a file a helper uploads is owned by the helper).
+- Google Drive: list the files inside each subfolder and the root, without
+  content snippets. Keep each file's id and its web view link, created time, and owner
+  display name and email when the listing has them (a file a helper uploads is owned by the helper).
 - OneDrive: read each folder's listing. Keep each item's web URL, created time and
-  `createdBy` display name and email.
+  the creator's display name and email.
 
-Skip: files in `ignore_files` (`folders.json`), names starting with `.` or `~$`, the
+Skip: files in `ignore_files` (`folders.json`), names starting with a dot, Office lock files (tilde-dollar prefix), the
 START HERE workbook, the READ ME FIRST guide, `00 For helpers.txt`,
 `00 For your preparer.txt`, `00 Upload list for your preparer.txt` and
 `00 TO-DO from your preparer.xlsx` in the root.
@@ -232,10 +230,10 @@ sheet gets links, tell the person: "The links in Files Received open each file f
 anyone who already has access to your Tax folder. Your preparer can use them once you
 share the folder with them; nobody else can."
 
-For a cloud folder, download the workbook, update it, and upload it back as a new
+For a cloud folder, open the workbook, update it, and upload it back as a new
 version of the same file. Others may have the folder too (a preparer or helpers): note
-the workbook's modified time when downloading, check it again just before uploading,
-and if it changed, download the newer copy and redo the update on it. Never upload over
+the workbook's modified time when opening it, check it again just before uploading,
+and if it changed, open the newer copy and redo the update on it. Never upload over
 a newer version (`helpers.md`, "Working on the same organizer").
 
 ## Step E: Report
