@@ -85,14 +85,11 @@ placeholders; see below.
 
 Every link to another sheet in this workbook is written like this:
 
-```python
-from openpyxl.worksheet.hyperlink import Hyperlink
-
-target = "'" + tab.replace("'", "''") + "'!A1"   # quoting rule below
-cell.value = tab                                 # set the value FIRST: the tab name
-cell.hyperlink = Hyperlink(ref=cell.coordinate, location=target, display=tab)
-cell.font = link_font                            # 0563C1 underlined
-```
+1. Set the cell's value **first**, to the tab name.
+2. Set its hyperlink to an openpyxl `Hyperlink` object with `ref` = the cell's
+   coordinate, `location` = the quoted tab name followed by `!A1` (quoting rule below)
+   and `display` = the tab name.
+3. Use the link font: color 0563C1, underlined.
 
 **Quoting rule:** always wrap the tab name in single quotes, and double any apostrophe
 inside it: `'Home & Vehicles'!A1`, `'Interest & Dividends'!A1`, `'Plain'!A1`. The
@@ -237,8 +234,8 @@ Data rows start at row 5:
   string, `cell.hyperlink = "<web view URL>"` (an external web address, so the string
   form is right here; never `Hyperlink(location=...)`, which is for tabs). Calibri 9,
   color 0563C1, underlined.
-  - Google Drive: `https://drive.google.com/file/d/<file id>/view` (Google Sheets shows a
-    hover preview for Drive file links).
+  - Google Drive: the file's web view link from the listing (Google Sheets shows a hover
+    preview for Drive file links).
   - OneDrive / SharePoint: the item's web URL from the listing.
   - Local folder: the path relative to the `Tax-<year>` root (for example
     `02 Income/T4 - Acme.pdf`). It opens in desktop Excel when the workbook sits in the
@@ -252,7 +249,7 @@ Data rows start at row 5:
   `[Claude: checklist suggests 03 Investments]` when C differs from that document's
   Document Checklist folder (column G), and `[Claude: possible duplicate of <file>]`.
 - F: who added the file, when the storage listing says (Google Drive: the file's
-  owner or creator display name; OneDrive: `createdBy` display name). If the email
+  owner or creator display name; OneDrive: the creator's display name). If the email
   matches a row on the Start Here Helpers list, use that row's name. Blank when the
   listing doesn't say (a local folder never does). Names only, never email addresses.
   F comes after Notes so that organizers built before 0.11 keep Notes in E: when a

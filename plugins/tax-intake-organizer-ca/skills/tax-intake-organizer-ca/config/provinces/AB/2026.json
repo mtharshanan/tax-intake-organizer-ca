@@ -3,12 +3,12 @@
 "name":"Alberta",
 "tax_year":2026,
 "values":[
-{"key":"ab_bracket_1","label":"Alberta 8% rate up to","value":61200,"fmt":"currency","status":"verified","source":"alberta.ca personal income tax, 2026 table"},
-{"key":"ab_bracket_2","label":"Alberta 10% rate up to","value":154259,"fmt":"currency","status":"verified","source":"alberta.ca personal income tax, 2026 table"},
-{"key":"ab_bracket_3","label":"Alberta 12% rate up to","value":185111,"fmt":"currency","status":"verified","source":"alberta.ca personal income tax, 2026 table"},
-{"key":"ab_bracket_4","label":"Alberta 13% rate up to","value":246813,"fmt":"currency","status":"verified","source":"alberta.ca personal income tax, 2026 table"},
-{"key":"ab_bracket_5","label":"Alberta 14% rate up to, 15% above","value":370220,"fmt":"currency","status":"verified","source":"alberta.ca personal income tax, 2026 table"},
-{"key":"ab_bpa","label":"Alberta basic personal amount (also the spouse amount)","value":22769,"fmt":"currency","status":"verify","source":"taxtips.ca Alberta 2026 (indexed 2%); confirm with CRA Form AB428"},
+{"key":"ab_bracket_1","label":"Alberta 8% rate up to","value":61200,"fmt":"currency","status":"verified","source":"Alberta government website: personal income tax, 2026 table"},
+{"key":"ab_bracket_2","label":"Alberta 10% rate up to","value":154259,"fmt":"currency","status":"verified","source":"Alberta government website: personal income tax, 2026 table"},
+{"key":"ab_bracket_3","label":"Alberta 12% rate up to","value":185111,"fmt":"currency","status":"verified","source":"Alberta government website: personal income tax, 2026 table"},
+{"key":"ab_bracket_4","label":"Alberta 13% rate up to","value":246813,"fmt":"currency","status":"verified","source":"Alberta government website: personal income tax, 2026 table"},
+{"key":"ab_bracket_5","label":"Alberta 14% rate up to, 15% above","value":370220,"fmt":"currency","status":"verified","source":"Alberta government website: personal income tax, 2026 table"},
+{"key":"ab_bpa","label":"Alberta basic personal amount (also the spouse amount)","value":22769,"fmt":"currency","status":"verify","source":"TaxTips Alberta 2026 (indexed 2%); confirm with CRA Form AB428"},
 {"key":"ab_caregiver_max","label":"Alberta caregiver amount: maximum","value":13180,"fmt":"currency","status":"verify","source":"Alberta Budget 2026; merged with the infirm dependant amount from 2027"},
 {"key":"ab_political_max","label":"Alberta political contributions credit: maximum","value":1000,"fmt":"currency","status":"verify","source":"Alberta Elections Finance and Contributions Disclosure Act; confirm on Form AB428"}
 ],
