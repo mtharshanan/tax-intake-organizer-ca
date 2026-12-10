@@ -90,8 +90,8 @@ available:
 
 | Target | Needs | If missing |
 |---|---|---|
-| Google Drive | Google Drive connector | Offer to install it, or offer the local option. A Drive-synced folder on the computer works as a local folder too. |
-| OneDrive | Microsoft 365 connector | Offer to install it, or offer the local option. A OneDrive-synced folder on the computer works as a local folder too. |
+| Google Drive | Google Drive connector | Suggest connecting it, or offer the local option. A Drive-synced folder on the computer works as a local folder too. |
+| OneDrive | Microsoft 365 connector | Suggest connecting it, or offer the local option. A OneDrive-synced folder on the computer works as a local folder too. |
 | Dropbox, Box, iCloud Drive | The service's synced folder on this computer, with Claude running there (desktop app or Claude Code) and file access to it. No connector is used. | Not on this computer, or Claude on the web or a phone: say the folder must be synced to the computer Claude runs on (the service's desktop app), or offer another target. |
 | Local folder | File access to that folder (Cowork folder access, or Claude Code's working directory) | Ask the person to grant access to the parent folder. If no file access at all, give them the folder list to create by hand, and crosscheck from a list of file names they paste. |
 
@@ -163,7 +163,7 @@ each file, only; never copy or read content):
 - Google Drive: list the files inside each subfolder and the root, without
   content snippets. Keep each file's id and its web view link, created time, and owner
   display name and email when the listing has them (a file a helper uploads is owned by the helper).
-- OneDrive: read each folder's listing. Keep each item's web URL, created time and
+- OneDrive: read each folder's listing. Keep each item's web link, created time and
   the creator's display name and email.
 
 Skip: files in `ignore_files` (`folders.json`), names starting with a dot, Office lock files (tilde-dollar prefix), the
@@ -211,7 +211,7 @@ and if Notes is blank write `Found <n> file(s) in Tax folder`. Never overwrite t
 person's own Notes.
 
 Then refresh the **Files Received** sheet (`build-workbook.md` section 5), matching
-existing rows by link (Drive file id, OneDrive item URL, or local path), not by row:
+existing rows by link (Drive file id, OneDrive item link, or local path), not by row:
 
 - A file already listed: update Checklist document, File name, Folder and the link if
   the file was renamed or moved; keep the person's Notes. Fill Added by if it's blank.

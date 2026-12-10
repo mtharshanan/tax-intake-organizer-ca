@@ -102,13 +102,13 @@ conversion to Google Sheets and exporting it back):
 
 - **`location` link (above):** Excel jumps to the tab. Google Sheets imports it as an
   internal link to that tab and shows the cell value. Use it.
-- **Plain string `cell.hyperlink = "#'<tab>'!A1"`** (the 0.10.0 draft rule): Google
-  Sheets imports it as an external link (exported back as `about:blank`), so the name
-  shows but clicking does not move to the tab. Never use it.
-- **`=HYPERLINK("#'<tab>'!A1", "<tab>")` formula:** Excel jumps; Google Sheets keeps the
-  `#'<tab>'!A1` text as a web address, which it does not treat as a tab. Don't use it.
+- **A plain text hyperlink pointing at the tab** (the 0.10.0 draft rule): Google Sheets
+  imports it as an external link, so the name shows but clicking does not move to the
+  tab. Never use it.
+- **A HYPERLINK() formula pointing at the tab:** Excel jumps; Google Sheets treats the
+  target as an outside link, not a tab. Don't use it.
 - A `location` link on a cell with no value, or without `display`, can show Google's
-  `#gid=...` address instead of a name. Always set the value first and set `display`.
+  internal sheet id instead of a name. Always set the value first and set `display`.
 
 **Google Sheets needs a converted file.** Mahendra click-tested this on 2026-12-02: the
 `location` links jump to their tabs in desktop Excel and in a file converted to a Google
@@ -230,13 +230,13 @@ Data rows start at row 5:
   needed document or wasn't recognised. A file that counts for several documents
   through a `combined_forms` keyword (a broker's tax package) gets one row per document it
   counts for, each with the same link.
-- B: the file name as the cell value, with a link to the file written as a plain
-  string, `cell.hyperlink = "<web view URL>"` (an external web address, so the string
-  form is right here; never `Hyperlink(location=...)`, which is for tabs). Calibri 9,
+- B: the file name as the cell value, with the file's web view link set directly as
+  the cell's hyperlink text (it points outside the workbook, so the plain form is right
+  here; never a `location` link, which is for tabs). Calibri 9,
   color 0563C1, underlined.
   - Google Drive: the file's web view link from the listing (Google Sheets shows a hover
     preview for Drive file links).
-  - OneDrive / SharePoint: the item's web URL from the listing.
+  - OneDrive / SharePoint: the item's web link from the listing.
   - Local folder: the path relative to the `Tax-<year>` root (for example
     `02 Income/T4 - Acme.pdf`). It opens in desktop Excel when the workbook sits in the
     root; Google Sheets can't open local files.
@@ -260,7 +260,7 @@ No input fill on A-D and F (help style, bordered); E is an input cell. Widths A 
 C 28, D 12, E 40, F 18. Freeze at A5. With no files yet, leave one help-style row: "No files
 checked yet. Ask Claude to check your Tax folder."
 
-Built and refreshed from file names, folder paths, URLs and created dates only (see
+Built and refreshed from file names, folder paths, links and created dates only (see
 `document-folder.md`, Step D). Never open a document to fill any column. A link works
 only for people who can open the folder; say so when the sheet is first filled in.
 
@@ -340,12 +340,12 @@ Save as `<household_name> <year> Tax Organizer.xlsx` (or `Blank Tax Organizer
   columns match the counts.
 - Sheet links: inspect every link on Start Here and in Screening column E. Each one is in
   the `location` form of "Internal links" (section 3): the cell value is the tab name,
-  `cell.hyperlink.location` is `'<tab>'!A1` with the quoting rule applied and no `#`,
-  `cell.hyperlink.target` is empty, and `display` is the tab name. Then tell the person:
+  the hyperlink's `location` is the quoted tab name plus `!A1` (quoting rule applied, no
+  leading hash), its `target` is empty, and `display` is the tab name. Then tell the person:
   "Open the workbook in Excel, or in Google Sheets after File > Save as Google Sheets,
   and click two sheet names on Start Here, for example Screening and Document Checklist.
   Each should jump to that tab. If not, tell me; the tabs at the bottom always work."
-- Start Here shows names, not `#gid=` addresses, for every sheet link, and its "not
+- Start Here shows names, not sheet ids, for every sheet link, and its "not
   included" lines are exactly the sheets Screening column E marks `(<tab>: not
   included)`.
 - Every value in the Limits sheet builds even if `fmt`, `status` or `source` is missing
@@ -402,7 +402,7 @@ anything by row number or position**. Match by text, as below.
    and carry `Have it?` and `Notes`. Report old documents with entries that no longer
    appear. Never carry or overwrite the `Files` column; it is a formula.
    **Files Received** doesn't use the layout rule: carry its rows by link (the same Drive
-   file id or OneDrive item URL; for a local folder, the same path), keeping the
+   file id or OneDrive item link; for a local folder, the same path), keeping the
    person's Notes. If the Tax folder is reachable, refresh it as in
    `document-folder.md` Step D.4 and report new and missing files.
 7. **Preparer items.** Keep the `Questions from Preparer` sheet and any `Preparer:` cell
