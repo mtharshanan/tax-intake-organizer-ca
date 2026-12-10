@@ -80,7 +80,7 @@ organizer can move cells freely:
 
 Sheets read by **name**: `Taxpayer Info`, `Screening`, `Document Checklist`,
 `Payments & Prior Year`, `Questions for Preparer`, and any table sheet listed in the
-organizer's `references/workbook-layout.md`. Both organizers use these five names. The
+organizer's workbook layout reference. Both organizers use these five names. The
 Canadian organizer's dates are written `yyyy-mm-dd`, and its Limits sheet holds CRA
 values (`Y_rrsp_limit`, `Y_tfsa_limit` ...) instead of IRS ones.
 

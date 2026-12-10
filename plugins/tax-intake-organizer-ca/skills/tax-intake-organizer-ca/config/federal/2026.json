@@ -4,7 +4,7 @@
 "self_employed_filing_deadline":"2027-06-15",
 "estimated_payment_due_dates":["2026-03-15","2026-06-15","2026-09-15","2026-12-15"],
 "rrsp_deadline":"2027-03-01",
-"_about":"Year-specific federal values for tax year 2026 (returns filed in 2027). estimated_payment_due_dates are the CRA instalment dates. A yearly update changes only this file (and each province's file); see docs/annual-update.md.",
+"_about":"Year-specific federal values for tax year 2026 (returns filed in 2027). estimated_payment_due_dates are the CRA instalment dates. A yearly update changes only this file (and each province's file); see docs/annual-update.",
 "_status_legend":"verified = checked against the CRA or Finance Canada source listed; statutory = set in the Income Tax Act or a passed budget bill rather than a yearly CRA table, double-check; verify = best guess, confirm before relying on it",
 "values":[
 {"key":"indexation_rate","label":"Indexation of federal brackets and credits","value":0.02,"fmt":"percent","status":"verified","source":"CRA, Indexation adjustment for personal income tax and benefit amounts (2026)"},

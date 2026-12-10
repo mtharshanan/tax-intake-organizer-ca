@@ -3,7 +3,7 @@
 Optional. A **helper** is anyone who adds documents and fills in the organizer alongside
 the person who set up the Tax folder: a spouse, a parent, an adult child, a family member
 who keeps the paperwork. A helper is not the preparer; the preparer is shared with
-through `preparer-handoff.md`.
+through `preparer-handoff`.
 
 There is no limit on the number of helpers. Each one gets edit access to the
 `Tax-<year>` folder and a row in the Helpers list on the organizer's Start Here sheet.
@@ -16,7 +16,7 @@ the folder."
 ## "Add a helper"
 
 1. **Check there's a Tax folder in Google Drive, OneDrive, Dropbox, Box or iCloud
-   Drive** (a synced one counts). No folder yet: offer to set one up first (SKILL.md
+   Drive** (a synced one counts). No folder yet: offer to set one up first (SKILL file
    Step 5). A **local folder** that no service syncs can't be shared: suggest moving it
    into one, and stop.
 2. **Ask who**, in one message: the helper's name (first name is enough) and email, and
@@ -55,7 +55,7 @@ the folder."
 6. **Draft the invite email** (below) for each helper and show it. Never send it. The
    person copies it into their own email, or, if they ask and a Gmail or Outlook
    connector is connected, Claude saves it as a draft in their mailbox for them to send.
-7. **Update the Helpers list** on Start Here (`build-workbook.md` section 5): add a row
+7. **Update the Helpers list** on Start Here (`build-workbook` section 5): add a row
    per helper with name, email, `Can edit`, and today's date. If the email is already
    listed as removed, update that row instead of adding one.
 8. **Tell the person** in a few lines: who now has access, that the invite is ready to
@@ -146,18 +146,18 @@ owner on a new device). Don't run the setup interview.
 2. **Read the organizer** in the root (`00 START HERE ...xlsx`): household name,
    preparer name, province, Screening answers and
    counts. This is the profile; don't ask for it again. If the folder has no organizer,
-   ask whether they want to build one (SKILL.md Step 1) and say that the owner may
+   ask whether they want to build one (SKILL file Step 1) and say that the owner may
    already have one elsewhere.
 3. **Read `00 For helpers.txt`** if present, and any `00 TO-DO from your preparer.xlsx`
-   (`preparer-handoff.md`).
-4. **Report where things stand**, like a folder check (`document-folder.md` Step D and
+   (`preparer-handoff`).
+4. **Report where things stand**, like a folder check (`document-folder` Step D and
    E): received and missing documents, open preparer items, and who added what
    recently. End with what they can do: add documents to the subfolders, fill in yellow
    cells, "check our tax folder", and "share with my preparer" when everything is in.
 
 A helper can do everything the owner can except add or remove helpers: folder checks,
 filling in the organizer, answering the preparer's To-Do and questions, and the
-preparer share step (`preparer-handoff.md`). For the share step, a helper who isn't
+preparer share step (`preparer-handoff`). For the share step, a helper who isn't
 the owner can't always change the folder's sharing. If sharing fails, give the steps
 for the owner instead, and still write `00 For your preparer.txt` and the note.
 

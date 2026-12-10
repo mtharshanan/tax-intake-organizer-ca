@@ -12,7 +12,7 @@ data files, so follow this spec exactly rather than improvising:
 | Tax folder layout (for the "Save in folder" column) | `structure/folders.json` |
 | Year values, due dates, notes | `config/federal/<year>.json` |
 | Province questions, sheets, documents, values | `config/provinces/<PR>/<year>.json` |
-| The household | the profile (see SKILL.md Step 2) |
+| The household | the profile (see SKILL file Step 2) |
 | A rebuild of a filled-in organizer | the old workbook (see section 7) |
 
 ### Value entries
@@ -261,7 +261,7 @@ C 28, D 12, E 40, F 18. Freeze at A5. With no files yet, leave one help-style ro
 checked yet. Ask Claude to check your Tax folder."
 
 Built and refreshed from file names, folder paths, links and created dates only (see
-`document-folder.md`, Step D). Never open a document to fill any column. A link works
+`document-folder`, Step D). Never open a document to fill any column. A link works
 only for people who can open the folder; say so when the sheet is first filled in.
 
 ### `<year> Limits`
@@ -293,7 +293,7 @@ for this year": the federal `notes` and the province's `notes` (placeholders fil
 - "Privacy": Don't type full Social Insurance Numbers, bank account numbers, or passwords
   into this file. Give those to your preparer through a secure channel.
 - "Helpers" heading, then a header row `Name | Email, access and date` (bold) and one
-  row per helper from `references/helpers.md`: A the name; B
+  row per helper from `references/helpers`: A the name; B
   `<email>  ·  Can edit since <yyyy-mm-dd>`, or `<email>  ·  Removed <yyyy-mm-dd>` for
   a removed helper (help style, grey font). Help style, bordered. With no helpers, one
   help-style row in A: "Nobody yet. Say "add a helper" in Claude to share your Tax
@@ -404,9 +404,9 @@ anything by row number or position**. Match by text, as below.
    **Files Received** doesn't use the layout rule: carry its rows by link (the same Drive
    file id or OneDrive item link; for a local folder, the same path), keeping the
    person's Notes. If the Tax folder is reachable, refresh it as in
-   `document-folder.md` Step D.4 and report new and missing files.
+   `document-folder` Step D.4 and report new and missing files.
 7. **Preparer items.** Keep the `Questions from Preparer` sheet and any `Preparer:` cell
-   comments as they are (see `file-contract.md`).
+   comments as they are (see `file-contract`).
    **Helpers.** Carry every row of the Start Here Helpers list (the `HELPERS` range,
    or the rows under the "Helpers" heading) by email, removed ones included, so the
    list of who has access survives the rebuild. Files Received's `Added by` carries
