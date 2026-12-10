@@ -42,7 +42,7 @@ Only the subfolders this household needs are created (plus Unsorted). Work out t
 like this:
 
 1. **Needed documents**: the checklist rows (federal plus province, merged as in
-   `build-workbook.md` step 1.5) whose `needs` is `always`, or where any listed screening
+   `build-workbook` step 1.5) whose `needs` is `always`, or where any listed screening
    answer is `Yes`, `Not sure`, or unanswered.
 2. **Subfolders**: every `folders.json` folder that holds at least one needed document
    (by the document's `folder` id), plus `unsorted`, in `folders.json` order.
@@ -76,8 +76,8 @@ like this:
   only.
 - Don't share, move to trash, or change permissions on any file. Create folders and
   upload the organizer only. The only exceptions are sharing the `Tax-<year>` folder
-  when the person asks to share with their preparer (`preparer-handoff.md`) or to add
-  or remove a helper (`helpers.md`), each after the person confirms the email.
+  when the person asks to share with their preparer (`preparer-handoff`) or to add
+  or remove a helper (`helpers`), each after the person confirms the email.
 - Folder names, the organizer, and the `00` guide and summary files are the only
   things Claude writes.
 
@@ -136,7 +136,7 @@ alone; never overwrite.
    conversion on and tell them conditional colors and some data validation may look
    different. Either way, the Start Here and Screening links jump to tabs only in Excel
    or a converted Google Sheet, not an `.xlsx` opened directly in Google Sheets
-   (`build-workbook.md`, "Internal links"); the Files Received links work in both.
+   (`build-workbook`, "Internal links"); the Files Received links work in both.
 
 Give the person a link to the new folder and tell them to open the READ ME FIRST guide
 and the START HERE workbook at the top of it.
@@ -210,12 +210,12 @@ Checklist, for each Received document set Have it? to `Yes` when it is blank, `N
 and if Notes is blank write `Found <n> file(s) in Tax folder`. Never overwrite the
 person's own Notes.
 
-Then refresh the **Files Received** sheet (`build-workbook.md` section 5), matching
+Then refresh the **Files Received** sheet (`build-workbook` section 5), matching
 existing rows by link (Drive file id, OneDrive item link, or local path), not by row:
 
 - A file already listed: update Checklist document, File name, Folder and the link if
   the file was renamed or moved; keep the person's Notes. Fill Added by if it's blank.
-- Added by (column F, `build-workbook.md` section 5): the name of who added the file,
+- Added by (column F, `build-workbook` section 5): the name of who added the file,
   from the listing, using the Start Here Helpers list name when the email matches.
   Blank when the listing doesn't say. Never write an email address there.
 - A new file: add a row (keep rows grouped in Document Checklist order, then `Not on
@@ -234,12 +234,12 @@ For a cloud folder, open the workbook, update it, and upload it back as a new
 version of the same file. Others may have the folder too (a preparer or helpers): note
 the workbook's modified time when opening it, check it again just before uploading,
 and if it changed, open the newer copy and redo the update on it. Never upload over
-a newer version (`helpers.md`, "Working on the same organizer").
+a newer version (`helpers`, "Working on the same organizer").
 
 ## Step E: Report
 
 If the root has a `00 TO-DO from your preparer.xlsx` with open items, start with
-those (`preparer-handoff.md`). Then lead with the count ("19 of 26 documents are in; 7 are missing"), then:
+those (`preparer-handoff`). Then lead with the count ("19 of 26 documents are in; 7 are missing"), then:
 
 - **Missing**: each document and which subfolder it goes in.
 - **In the wrong folder**: offer to move them (local: move the file; Drive/OneDrive: ask
@@ -265,4 +265,4 @@ added 2." Use names, not emails. Skip it when everyone's files are the person's 
 the listing doesn't say.
 
 The person can re-run the check any time ("check my tax folder again"). A helper can
-too ("check our tax folder"); see `helpers.md`.
+too ("check our tax folder"); see `helpers`.
