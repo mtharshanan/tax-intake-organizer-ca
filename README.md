@@ -63,6 +63,25 @@ last year's Notice of Assessment, and questions for your preparer.
 
 It collects information. It does not calculate your tax or replace your preparer.
 
+## Tax Expenses Review (Canada)
+
+`tax-expenses-review-ca` is a separate, optional plugin in this repository that also
+works on its own. Put your bank, credit card and investment account statements (CSV
+exports are best) in a folder, for example `Tax-<year>/10 Bank Statements`, and say
+"review my bank statements". After you agree and see the file list, Claude builds a
+`<year> Expenses Review` workbook next to them:
+
+- **Payee Map:** one row per payee with a suggested category and rental property or
+  business; you confirm each payee once and every transaction follows.
+- **Transactions:** every statement line, account numbers cut to the last 4, transfers
+  between your own accounts and card payments marked Exclude.
+- **Summary:** totals by category and by rental property (T776) or business (T2125),
+  with a check that nothing is left out.
+
+With the organizer, say "copy my expenses to the organizer" when the Payee Map is done.
+Statements are never changed or moved. A fictional sample is built by
+`dev/build_expenses_sample.py`.
+
 ## Supported years and provinces
 
 - Federal: tax year 2026
@@ -98,6 +117,7 @@ On Claude Code older than 2.1.275, add the marketplace first:
 ```
 /plugin marketplace add mtharshanan/tax-intake-organizer-ca
 /plugin install tax-intake-organizer-ca@tax-intake-organizer-ca
+/plugin install tax-expenses-review-ca@tax-intake-organizer-ca   # optional: Tax Expenses Review (Canada)
 ```
 
 ## Usage

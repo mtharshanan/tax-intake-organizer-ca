@@ -1,0 +1,20 @@
+{
+  "name": "tax-expenses-review-ca",
+  "displayName": "Tax Expenses Review (Canada)",
+  "description": "Expenses Review for Canadian taxes: reads your own bank, credit card and investment account statements with your permission, finds tax-related spending and income by category and by rental property (T776) or business (T2125), including donations, medical, childcare, RRSP, FHSA and RESP contributions and CRA instalments, and builds a year's Expenses Review workbook for you and your preparer. Works on its own, or with the tax-intake-organizer-ca plugin to copy the confirmed totals into your tax organizer.",
+  "version": "0.1.0",
+  "author": {
+    "name": "mtharshanan"
+  },
+  "license": "MIT",
+  "keywords": [
+    "tax",
+    "canada",
+    "expenses",
+    "bank-statements",
+    "rental-property",
+    "t2125",
+    "t776",
+    "deductions"
+  ]
+}

@@ -2,14 +2,31 @@
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "tax-intake-organizer-ca",
   "description": "Marketplace for the Canadian Tax Intake Organizer plugin: builds a personalized tax organizer workbook for your tax preparer.",
-  "owner": {"name": "mtharshanan", "url": "https://github.com/mtharshanan"},
+  "owner": {
+    "name": "mtharshanan",
+    "url": "https://github.com/mtharshanan"
+  },
   "plugins": [
     {
       "name": "tax-intake-organizer-ca",
       "source": "./plugins/tax-intake-organizer-ca",
       "description": "Build a personalized Excel tax organizer with a slip and receipt checklist, for Canadian federal and provincial returns.",
       "category": "productivity",
-      "author": {"name": "mtharshanan", "url": "https://github.com/mtharshanan"},
+      "author": {
+        "name": "mtharshanan",
+        "url": "https://github.com/mtharshanan"
+      },
+      "homepage": "https://github.com/mtharshanan/tax-intake-organizer-ca"
+    },
+    {
+      "name": "tax-expenses-review-ca",
+      "source": "./plugins/tax-expenses-review-ca",
+      "description": "Tax Expenses Review (Canada): finds tax-related spending in your own bank, card and investment statements, by category and by rental property (T776) or business (T2125). Works on its own or next to tax-intake-organizer-ca.",
+      "category": "productivity",
+      "author": {
+        "name": "mtharshanan",
+        "url": "https://github.com/mtharshanan"
+      },
       "homepage": "https://github.com/mtharshanan/tax-intake-organizer-ca"
     }
   ]
