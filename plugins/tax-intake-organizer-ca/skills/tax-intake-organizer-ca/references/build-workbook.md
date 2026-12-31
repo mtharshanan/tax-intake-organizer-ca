@@ -110,7 +110,7 @@ conversion to Google Sheets and exporting it back):
 - A `location` link on a cell with no value, or without `display`, can show Google's
   internal sheet id instead of a name. Always set the value first and set `display`.
 
-**Google Sheets needs a converted file.** Mahendra click-tested this on 2026-12-02: the
+**Google Sheets needs a converted file.** Tested on 2026-12-02: the
 `location` links jump to their tabs in desktop Excel and in a file converted to a Google
 Sheet, but **not** in an `.xlsx` opened directly in Google Sheets (Drive's Office
 editing mode), where no internal link style jumps. So when the person uses Google
