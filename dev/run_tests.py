@@ -302,6 +302,8 @@ def main():
         if os.path.exists(os.path.join(B.ROOT, f"config/provinces/{st}/{YEAR}.json")):
             lint(st, fed_keys, fed_sheet_ids, folder_ids, fed_qids)
     lint_documents()
+    import test_file_names
+    test_file_names.run(fail)
 
     builds = [("blank", None, True)]
     builds += [(st, B.all_yes_profile(st, YEAR), False) for st in provs]

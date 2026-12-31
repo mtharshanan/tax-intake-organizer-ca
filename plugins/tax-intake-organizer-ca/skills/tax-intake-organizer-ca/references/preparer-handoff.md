@@ -60,29 +60,20 @@ For a preparer with a client portal. Nothing connects to the portal from here: C
 prepares the list and the steps, and the person uploads.
 
 1. **Tidy names first.** Uploads usually lose their folders, so from the fresh folder
-   check flag: unrecognised names (`scan001.pdf`), the same name in two folders, and
+   check flag: names still unclear, the same name in two folders, and
    names with an amount, SIN or account number. Offer new names in the
    `<Form> - <Sender> - <Person>` pattern (`document-folder` Step C). With a yes,
    rename local files; for a cloud folder, give the names to change. Never rename
    without a yes.
 2. **Write `00 Upload list for your preparer.txt`** in the `Tax-<year>` root, show it,
    then save (replace the old one but keep its "Uploaded earlier" lines):
-   ```
-   UPLOAD LIST FOR YOUR PREPARER: <Name>, tax year <year>
-   Portal: <portal> <link if given>
-   Made: <date>
-
-   To upload (<n> files, new since <last date> | all files):
-   Summary and organizer
-     00 For your preparer.txt
-     <organizer file name>
-   Income
-     T4 - Acme - Sam.pdf
-   ...
-   Uploaded earlier:
-     <date>: <n> files
-       Income/T4 - Acme - Sam.pdf
-   ```
+   - `UPLOAD LIST FOR YOUR PREPARER: <Name>, tax year <year>`, then `Portal: <portal>
+     <link if given>` and `Made: <date>`.
+   - `To upload (<n> files, new since <last date>)`, or `all files` the first time. Under it,
+     `Summary and organizer` with `00 For your preparer.txt` and the organizer file name, then
+     each subfolder name (`Income` ...) with its file names, indented.
+   - `Uploaded earlier:` with one `<date>: <n> files` line per upload and its files as
+     `Income/T4 - Acme - Sam.pdf`, indented.
    Group by subfolder name without its number, in folder order. List one copy of a
    possible duplicate. Leave out files already under "Uploaded earlier" (same folder and
    name), but always list the summary and organizer: they change. File names only, never

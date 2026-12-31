@@ -25,7 +25,7 @@ organizer and folder files) and `[Claude: ...]` notes become `[Assistant: ...]`.
 python3 dev/build_editions.py
 ```
 
-This writes `dist/tax-intake-organizer-ca-agensi-<version>.zip`. Its main folder,
+This writes `dist/tax-intake-organizer-agensi-CA-<version>.zip`. Its main folder,
 `tax-intake-organizer-ca/`, holds `SKILL.md`. `--check` runs the checks only;
 `dev/run_tests.py` runs them too. The checks follow Agensi's packaging rules
 (agensi.io/docs/packaging): text files only, no scripts, at most 200 files besides
@@ -63,8 +63,8 @@ To update it, rebuild the `.zip` and upload it as a new version of the same list
 > year 2026. Other provinces get a notes sheet for now.
 >
 > Optional: set up a Tax folder (Google Drive, OneDrive, Dropbox, Box, iCloud Drive or
-> your computer), check your documents against the checklist by file name, invite a
-> family member to help, and write a one-page summary for your preparer.
+> your computer), check your documents against the checklist by file name, get
+> asked when a name isn't clear or a slip might be amended, invite a family member to help, and write a one-page summary for your preparer.
 >
 > Privacy first: documents are matched by file name only and never opened without your
 > permission; the organizer asks for the last 3 digits of a SIN at most and never
@@ -72,3 +72,11 @@ To update it, rebuild the `.zip` and upload it as a new version of the same list
 > tax advice and doesn't calculate your tax.
 >
 > Works best in an assistant that can run code to create Excel files.
+
+### Changelog for 0.4.0
+
+> - Folder check: when a file name isn't clear, your assistant asks what the slip is, who sent
+>   it and whether it's an amended version, then remembers the answer. An amended slip and the
+>   one it replaces count as one; a cancelled slip doesn't count.
+> - Slips are no longer mistaken for something else because of the sender's name (a T4 from a
+>   hospital was read as a medical receipt), and names like `T4-Acme` are recognised.

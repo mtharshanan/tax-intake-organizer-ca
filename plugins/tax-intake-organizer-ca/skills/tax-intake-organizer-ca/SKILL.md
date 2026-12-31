@@ -158,9 +158,10 @@ If yes, follow `references/document-folder`. In short:
    column, named by form and sender, unsure ones in `09 Unsorted`.
 4. When they say so, list the folder's file names and crosscheck them against the
    needed documents (federal plus province) with the rules in
-   `references/document-folder` Step D. Report Received / Missing, files in the wrong
-   folder, duplicates, wrong-year files, and unrecognised files, and tick off the
-   checklist in the organizer. Then refresh the **Files Received** sheet: one row per
+   `references/document-folder` Step D. If a name is unclear, ask what it is, who sent it
+   and whether it's an amended version; never guess. Report Received / Missing, files in
+   the wrong folder, duplicates, wrong-year files, amended slips and files still unclear,
+   and tick off the checklist in the organizer. Then refresh the **Files Received** sheet: one row per
    file with a link to it (the Drive or OneDrive web view link, or a relative path for a local folder), its folder and created
    date. Keep the person's notes and hand-set Have it? values, add new files, and mark
    vanished files in Notes instead of deleting rows. Tell the person the links only open
@@ -168,8 +169,9 @@ If yes, follow `references/document-folder`. In short:
 
 **Privacy:** match by file and folder names only. Never open, copy, or read an
 uploaded document unless the person explicitly agrees after you ask, and then report
-only the form type. Files Received holds names, folder paths, links and created dates
-only, never anything read from a document. Never copy numbers, names, SINs or account numbers out of a
+only the form type and whether it's marked amended or cancelled. Files Received holds
+names, folder paths, links, created dates and what the person tells you about a file, never
+anything read from a document. Never copy numbers, names, SINs or account numbers out of a
 document. Don't delete, share, or change permissions on any file; ask before moving one.
 
 ## Step 6 — Share with a preparer (optional)
