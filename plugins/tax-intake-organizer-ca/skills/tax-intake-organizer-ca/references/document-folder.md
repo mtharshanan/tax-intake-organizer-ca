@@ -14,23 +14,16 @@ the files differs.
 
 ## Folder layout
 
-```
-Tax-2026/
-  00 READ ME FIRST - How to use this folder.txt   four numbered steps, folder list
-  00 START HERE - Tax Organizer 2026 (Name).xlsx  the workbook
-  00 For helpers.txt                              only once a helper is added
-  01 Personal & Prior Year/     ID, Notice of Assessment, last year's return, CRA letters
-  02 Income/                    T4, T4A, T4A(P), T4A(OAS), T4RSP, T4RIF, T4E, T5007
-  03 Investments/               T5, T3, T5013, T5008, crypto and stock plan statements
-  04 Business/                  self-employment records, T5018, GST/HST, CCA schedule
-  05 Home & Property/           rentals, home sale or purchase, rent receipts, moving
-  06 Deductions & Health/       donations, medical, T2201, RRSP and FHSA receipts, T2200
-  07 Education & Childcare/     T2202, student loan interest, RESP, childcare
-  09 Unsorted/                  anything the person isn't sure about
+`Tax-2026/` holds:
+
+- `00 READ ME FIRST - How to use this folder.txt`: four numbered steps, folder list
+- `00 START HERE - Tax Organizer 2026 (Name).xlsx`: the workbook
+- `00 For helpers.txt`: only once a helper is added
+- `01 Personal & Prior Year/` to `07 Education & Childcare/`, and `09 Unsorted/`: the
+  document subfolders. `folders.json` `holds` says what goes in each.
 
 There is no 08 folder in the Canadian organizer (the US organizer uses it for gifts); the
 numbers match the US organizer so a preparer's tools read both the same way.
-```
 
 The workbook and the guide sit in the `Tax-<year>` root, not in a subfolder, so they're
 the first thing the person sees when they open the folder. Their "00 " prefix sorts them
@@ -62,15 +55,12 @@ like this:
 
 - **Names only by default.** Match documents by file name and folder. Do not open, read,
   copy or preview any document the person uploads.
-- **Content check is opt-in.** Only if a file can't be recognised from its name, offer
-  to look inside. Ask first, in plain words: "I can open the unrecognised files to read
+- **Content check is opt-in.** Ask the person about an unclear name first (Step D.2).
+  Only if they can't say, offer to look inside: "I can open the unclear files to read
   the form number on the first page. I won't copy any numbers or names from them. OK?"
-  Only a clear yes counts.
-  - Reading a file means its content passes through Claude. Prefer asking the person to
-    rename the file. If they still want Claude to look, read only the first page of one
-    file at a time, look for a form number from the documents' `match` keywords (for
-    example "T5" or "T2202"), report only the form type, and never repeat, store
-    or write down any amount, name, SIN or account number from it.
+  Only a clear yes counts. Then read only the first page of one file at a time, look for a
+  form number from the `match` keywords and an "Amended" or "Cancelled" mark, report only
+  those, and never repeat, store or write down any amount, name, SIN or account number from it.
 - Never ask for, store, or put in a file name a full Social Insurance Number, bank or
   brokerage account number, or password. The organizer keeps the last 3 digits of a SIN
   only.
@@ -96,7 +86,7 @@ available:
 | Local folder | File access to that folder (Cowork folder access, or Claude Code's working directory) | Ask the person to grant access to the parent folder. If no file access at all, give them the folder list to create by hand, and crosscheck from a list of file names they paste. |
 
 If the person isn't sure, recommend whatever they already use for documents. Never
-install a connector or tool yourself; point them to it and continue with another option.
+add a connector or tool yourself; point them to it and continue with another option.
 
 ## Step B: Create the folders and save the organizer
 
@@ -147,6 +137,8 @@ Tell the person, briefly:
 - To name files by form and sender, for example `T4 - Employer - You.pdf`,
   `T5 - Bank.pdf`, `RRSP receipt - Bank - Riley.pdf`. A broker's annual package of
   slips can be named `Tax package - Broker.pdf` and counts for T5, T3 and T5008.
+  An amended slip adds ` - corrected`: `T4 - Employer - You - corrected.pdf`. Keep the first
+  one too.
 - Anything they're unsure about goes in `09 Unsorted`.
 - To tell you when they're done (or partway) and you'll check.
 
@@ -174,15 +166,60 @@ extension, then:
 
 - If it contains a `combined_forms` keyword (e.g. `taxpackage`), the file also counts
   for every document listed for that keyword.
-- Find every document `match` keyword whose compact form appears in the name. A keyword
-  of 4 or fewer compact characters (`t4`, `t5`, `t3`, `t4a`, `oas`, `noa`, `resp` ...)
-  counts only as a whole word: lower-case the name, delete `-`, `(`, `)` and `.`, split
-  it on anything else that isn't a letter or digit, and the keyword must equal one of
-  those words (so `T4 - Acme` and `T4A(P) - Service Canada` match `t4` and `t4ap`, but
-  `Apt5 lease` doesn't match `t5`). This is the same rule the preparer's email intake
-  uses. The **longest** such keyword wins, and the file is that document. If none matches but a
-  combined keyword did, the file is the last document in that combined list.
+- Find every document `match` keyword that appears in the name:
+  - A keyword of 4 or fewer compact characters (`t4`, `t5`, `t4a`, `oas`, `noa` ...) counts
+    only as a whole word: only hyphens, dots or brackets may come between its characters,
+    and no letter or digit right before or after it. `T4-Acme`, `T4_2026` and `T4 (1)` match
+    `t4`; `T4A(P)` matches `t4ap`; `Apt5 lease` doesn't match `t5`.
+  - A longer keyword counts when its compact form is in the compact name. One with a digit
+    that ends in a letter (`t4rsp`, `1042-s`) counts only when that letter ends a word.
+- **A form number beats words.** If any keyword with a digit matched, use the longest of
+  those: `T4 - Vision Critical` and `T4 - Hospital for Sick Children` are T4 slips, not
+  medical receipts, and `T5 - Kraken` is a T5.
+- Otherwise use the ordinary words. One that starts before the first ` - ` beats one that
+  starts after it (`Donation - Hospital Foundation` is a donation); then the longest wins.
+- With a `combined_forms` keyword, ignore ordinary words: only a form number adds another
+  document.
 - No match: **not recognised**.
+
+**Ask about unclear names** before sorting or updating anything. Never guess. `unclear_names`
+in `folders.json` has the word lists; its words match whole words only. A file is unclear when:
+
+- **What is it?** It isn't recognised (`scan001`, `IMG_2041`); or its only matches are
+  `vague_words` entries and it isn't in that document's folder (`Foreign.pdf` in Home &
+  Property, `RRSP.pdf` in Income); or it has form numbers of two different documents
+  (`T4 and T5`): one form, or several scanned together?
+- **Who is it from?** The name is only the form (`T4.pdf`) and another file counts for the
+  same document.
+- **Which version?** It has a `maybe_corrected` word (`v2`, `updated`, `cancelled`); or two
+  files have the same name once copy markers and version words are removed, but different
+  sizes. A `corrected` word (`amended`) is clear: don't ask, unless it could replace more
+  than one file.
+
+Ask only what the name leaves open, at most five files a round (a run like `IMG_2041` to
+`IMG_2046` together). Use tap-to-select where the app has it, else a numbered list:
+
+1. "What is `scan001.pdf`?" Offer two or three still-missing documents that fit its folder,
+   then "Something else" and "Not sure".
+2. "Who sent it?", and "Whose is it?" when more than one person's slips are in the folder
+   (each person files their own return).
+3. "Is it the original, an amended (corrected) version, a cancelled slip, another copy, or a
+   separate form?" Ask this too when question 1's answer is a slip someone sends (T4, T5,
+   T3, T2202). For amended, ask which file it replaces.
+
+Their answer beats the file name. On "Skip" or "Not sure", leave the file as its name
+reads and go on. Then:
+
+- **Offer a clearer name**, `<Form> - <Sender> - <Person>`, plus ` - corrected` for an
+  amended slip. Rename only with a yes; if the storage refuses, give them the names.
+- **Remember it** in that file's Files Received Notes: `[Claude: you said <document>,
+  <sender>, <version>]`, or `[Claude: asked, not sure]`. On later checks use the note and
+  don't ask again unless the file was renamed or the person brings it up.
+- **Amended slip**: it counts, and the one it replaces stays. Add `[Claude: replaced by
+  <file>]` to the older file's row. The two count as one slip and are never duplicates.
+- **Cancelled slip**: keep the file, list it as `Not on checklist` with `[Claude: you said
+  cancelled]`, and don't count it as received.
+- **Several forms in one file**: it counts for each, one Files Received row per document.
 
 **3. Sort the results.**
 
@@ -195,7 +232,7 @@ extension, then:
   the root count as "top of Tax folder". Say where it should move.
 - **Possible duplicates**: files with the same extension, the same compact name after
   removing copy markers at the end of the name (` (1)`, ` - Copy`, ` copy 2`, `_copy`),
-  and the same size when sizes are known.
+  and the same size when sizes are known, or any file they said is another copy.
 - **Dated a different year**: for documents not in the `personal` folder, the file name
   contains 4-digit years (20xx) and none of them is the tax year or the year after.
 - **Not on this household's checklist**: a recognised document that isn't needed (a
@@ -246,8 +283,9 @@ those (`preparer-handoff`). Then lead with the count ("19 of 26 documents are in
 - **Not on the checklist**: the file suggests a Screening answer may be wrong (for
   example a T4RSP when they said no RRSP withdrawals). Offer to update the answer
   and rebuild.
-- **Not recognised**: ask them to rename the file or tell you what it is. Offer the
-  opt-in content check described above.
+- **Amended slips**: name each with the file it replaces, and say the preparer needs the
+  amended one. If this year's return was already filed, say to tell the preparer now.
+- **Still unclear**: files they skipped or weren't sure of. Offer the opt-in content check.
 
 **Always end with the next step.** If needed documents are still missing, end with one
 line: "When the rest are in, say *share with my preparer*" (with the preparer's name if

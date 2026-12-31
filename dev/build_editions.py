@@ -5,7 +5,7 @@ Not shipped with any edition. The edition is its own instructions in agensi/skil
 the shared data and references copied from the Claude plugin at build time, so one
 yearly update covers both. Nothing under plugins/ is changed.
 
-  python3 dev/build_editions.py                  # writes dist/tax-intake-organizer-ca-agensi-<version>.zip
+  python3 dev/build_editions.py                  # writes dist/tax-intake-organizer-agensi-CA-<version>.zip
   python3 dev/build_editions.py agensi --out x.zip
   python3 dev/build_editions.py --check          # build in memory and run the checks only
 
@@ -215,7 +215,7 @@ def main():
             continue
         if a.check:
             continue
-        out = a.out or os.path.join(ROOT, "dist", f"tax-intake-organizer-ca-{edition}-{version()}.zip")
+        out = a.out or os.path.join(ROOT, "dist", f"tax-intake-organizer-{edition}-CA-{version()}.zip")
         os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
         with open(out, "wb") as f:
             f.write(zip_bytes(files))

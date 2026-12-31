@@ -146,7 +146,9 @@ tells you which sheets changed and lists any new questions. Your old file is kep
 Claude asks where (Google Drive, OneDrive, Dropbox, Box, iCloud Drive, or a local
 folder), creates the folders, and puts two files at the top of `Tax-2026`:
 **00 READ ME FIRST - How to use this folder** and **00 START HERE - Tax Organizer 2026**,
-the workbook. It checks the folder whenever you ask, and lists every file it finds on a
+the workbook. It checks the folder whenever you ask. If a file name is unclear
+(`scan001.pdf`, or two T4s with the same name), Claude asks what it is, who sent it and
+whether it's an amended version instead of guessing. It lists every file it finds on a
 **Files Received** sheet with a link to open it (links work only for people who have
 access to the folder). Google Drive needs the Google Drive connector and OneDrive needs
 the Microsoft 365 connector; without them, use a local folder. **Dropbox, Box and iCloud
