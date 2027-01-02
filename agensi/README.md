@@ -73,6 +73,14 @@ To update it, rebuild the `.zip` and upload it as a new version of the same list
 >
 > Works best in an assistant that can run code to create Excel files.
 
+### Changelog for 0.4.2
+
+> - One live organizer: the Excel file opens in Google Sheets from Google Drive without
+>   converting it. Updates go into the same file, so its link and sharing stay. If your
+>   assistant can't update a file in Drive, it gives you a short list or an updated file to
+>   upload as a new version, and never makes a second copy.
+> - A rebuild keeps the same file and saves a backup copy first.
+
 ### Changelog for 0.4.0
 
 > - Folder check: when a file name isn't clear, your assistant asks what the slip is, who sent

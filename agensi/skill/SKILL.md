@@ -1,6 +1,6 @@
 ---
 name: tax-intake-organizer-ca
-description: Build a personalized Canadian tax organizer (an Excel intake workbook that also works as a Google Sheet) that collects everything a tax preparer needs for a T1 return, federal and provincial (Ontario, British Columbia and Alberta modules), plus a slip and receipt checklist. Also lays out a Tax folder, checks the documents in it by file name, writes a one-page summary for the preparer, and helps family members gather documents. Use when someone in Canada asks for a tax organizer, tax checklist, "what slips do I need for my accountant", says "check my tax folder", "share with my preparer", "add a helper" or "open our tax folder".
+description: Build a personalized Canadian tax organizer (an Excel intake workbook that also opens in Google Sheets) that collects everything a tax preparer needs for a T1 return, federal and provincial (Ontario, British Columbia and Alberta modules), plus a slip and receipt checklist. Also lays out a Tax folder, checks the documents in it by file name, writes a one-page summary for the preparer, and helps family members gather documents. Use when someone in Canada asks for a tax organizer, tax checklist, "what slips do I need for my accountant", says "check my tax folder", "share with my preparer", "add a helper" or "open our tax folder".
 summary: Interviews a Canadian taxpayer and builds a tailored Excel tax organizer and slip checklist for their preparer, federal plus Ontario, B.C. and Alberta.
 version: {{VERSION}}
 tags: [tax, taxes, canada, tax-preparation, excel, checklist, personal-finance]
@@ -122,9 +122,10 @@ Tell the person, briefly:
 - That values marked `verify` on the Limits sheet are best guesses to confirm.
 - That last year's Notice of Assessment (or CRA My Account) has the RRSP limit and
   carryforwards the organizer asks for.
-- Google Sheets users: open the file in Drive and choose **File > Save as Google
-  Sheets**, then use the new copy; the links between sheets work there. The tabs along
-  the bottom always work.
+- That the organizer is an Excel file and the only copy they need: "In Google Drive, just
+  open it: it opens in Google Sheets and saves to the same file. Please don't use File >
+  Save as Google Sheets, because that makes a second copy. If a sheet name doesn't jump
+  when you click it, use the tabs along the bottom."
 - That the organizer is not tax advice; their preparer makes the calls.
 - How it ends: when the documents are in, say **share with my preparer** (use the
   preparer's name if known) and you'll write a one-page summary and help send
@@ -164,7 +165,7 @@ Never send an email yourself; the person sends the invite.
 
 When the person has an organizer they already filled in and asks for a rebuild (changed
 answers or counts, a changed province, a new version of this skill), follow
-`references/build-workbook.md` section 7: match old answers and typed cells by question
+`references/build-workbook.md` section 7 (the live file keeps its name and link): match old answers and typed cells by question
 text and sheet layout, never by row position, carry the checklist's "Have it?" and
 "Notes" by document name, keep any Questions from Preparer sheet, and tell them which
 sheets changed and which new questions to answer.

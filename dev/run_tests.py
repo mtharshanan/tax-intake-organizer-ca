@@ -322,6 +322,9 @@ def main():
         n = check(path, name, not a.no_recalc)
         print(f"  {name}: {len(info['sheets'])} sheets, {info['questions']} questions, "
               f"{info['documents']} documents" + ("" if a.no_recalc else f", formula errors {n}"))
+    if not a.no_recalc:
+        import test_one_workbook
+        test_one_workbook.run(fail)
     print()
     if FAILS:
         print(f"{len(FAILS)} problem(s)")
