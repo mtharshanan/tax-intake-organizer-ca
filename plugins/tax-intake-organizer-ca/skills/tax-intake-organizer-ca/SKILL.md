@@ -1,6 +1,6 @@
 ---
 name: tax-intake-organizer-ca
-description: Build a personalized Canadian tax organizer (intake workbook) in Excel that collects everything a tax preparer needs for a T1 return: marital status, dependants, T4, T4A, T5, T3, T5008 slips, pensions and benefits, self-employment (T2125), rentals (T776), RRSP, FHSA and TFSA, donations, medical, childcare, tuition (T2202), moving, the prior-year Notice of Assessment, plus a document checklist, for federal and provincial returns (Ontario module, including the Trillium Benefit). Can also set up a Tax-<year> folder in Google Drive, OneDrive, Dropbox, Box, iCloud Drive or a local folder, crosscheck uploaded documents against the checklist, share everything with a preparer with a one-page summary, and share the folder with family helpers. Use whenever someone in Canada wants a "tax organizer," "tax checklist," "what slips do I need for my accountant," a spreadsheet to gather documents for their Canadian return, or says "share with my preparer," "add a helper," or "open our tax folder."
+description: Build a personalized Canadian tax organizer (intake workbook) in Excel that collects everything a tax preparer needs for a T1 return: marital status, dependants, T4, T4A, T5, T3, T5008 slips, pensions and benefits, self-employment (T2125), rentals (T776), RRSP, FHSA and TFSA, donations, medical, childcare, tuition (T2202), moving, the prior-year Notice of Assessment, plus a document checklist, for federal and provincial returns (Ontario module, including the Trillium Benefit). Can also set up a Tax-year folder in Google Drive, OneDrive, Dropbox, Box, iCloud Drive or a local folder, crosscheck uploaded documents against the checklist, share everything with a preparer with a one-page summary, and share the folder with family helpers. Use whenever someone in Canada wants a "tax organizer," "tax checklist," "what slips do I need for my accountant," a spreadsheet to gather documents for their Canadian return, or says "share with my preparer," "add a helper," or "open our tax folder."
 ---
 
 # Tax Intake Organizer (Canada)
@@ -92,9 +92,7 @@ Two rules that have caused real bugs:
 - **Sheet links:** set the cell value to the tab name first, then
   `cell.hyperlink = Hyperlink(ref=cell.coordinate, location="'<tab>'!A1", display=<tab>)`,
   with the name always in single quotes (apostrophes doubled) and no `#`. This jumps to
-  the tab in Excel and in a converted Google Sheet (an `.xlsx` opened directly in Google
-  Sheets doesn't follow any tab link; tell Sheets users to use File > Save as Google
-  Sheets). Never a plain text link to the tab (Google
+  the tab in Excel; in Google Sheets people use the tabs along the bottom. Never a plain text link to the tab (Google
   Sheets shows the name but the click goes nowhere) or a `HYPERLINK()` formula.
 - **File links** on Files Received point outside the workbook: setting the file's
   web view link directly as the hyperlink is right there.
@@ -103,7 +101,8 @@ Two rules that have caused real bugs:
   as is; no `status` or `source` = leave the cell blank. Never index them directly.
 
 **Rebuilding an organizer the person already filled in** (new plugin version, changed
-counts, a changed province): follow `references/build-workbook` section 7. Match old
+counts, a changed province): follow `references/build-workbook` section 7;
+the live file keeps its name and link. Match old
 answers and counts to questions by question text, never by row position; carry typed
 cells only into sheets whose layout is unchanged, and tell the person which sheets
 changed and what was added; carry the checklist's "Have it?" and "Notes" by document
@@ -129,8 +128,10 @@ Tell the person:
   organizer asks for: RRSP deduction limit, carryforwards, Canada training credit
   limit. Most slips are also in CRA My Account from late February, and T3 and T5013
   slips often arrive only at the end of March.
-- If they use Google Sheets: the sheet links work after File > Save as Google Sheets;
-  the tabs at the bottom always work.
+- That the organizer is an Excel file and the only copy they need: "In Google Drive, just
+  open it: it opens in Google Sheets and saves to the same file. Please don't use File >
+  Save as Google Sheets, because that makes a second copy. If a sheet name doesn't jump
+  when you click it, use the tabs along the bottom."
 - That the organizer is not tax advice; their preparer makes the calls.
 - How it ends: "When your documents are in, say **share with my preparer**" (use the
   preparer's name if known: "share with Pat"). I'll write a one-page summary for them
@@ -209,7 +210,7 @@ plain indexation update only touches the year files.
 
 ## Reference files
 
-- `references/build-workbook`: building, checking and rebuilding the workbook.
+- `references/build-workbook`: building, checking, rebuilding and updating the workbook.
 - `references/workbook-layout`: what each sheet collects and how formulas link.
 - `references/document-folder`: Tax folder setup, storage, privacy, crosscheck.
 - `references/helpers`: helpers, the invite email, joining a folder, shared editing.

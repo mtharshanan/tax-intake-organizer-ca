@@ -110,14 +110,9 @@ conversion to Google Sheets and exporting it back):
 - A `location` link on a cell with no value, or without `display`, can show Google's
   internal sheet id instead of a name. Always set the value first and set `display`.
 
-**Google Sheets needs a converted file.** Tested on 2026-12-02: the
-`location` links jump to their tabs in desktop Excel and in a file converted to a Google
-Sheet, but **not** in an `.xlsx` opened directly in Google Sheets (Drive's Office
-editing mode), where no internal link style jumps. So when the person uses Google
-Sheets, tell them: "To make the sheet links work in Google Sheets, open the file and
-choose File > Save as Google Sheets, then use the new copy." The sheet tabs along the
-bottom of the window always work, in every app. Keep the `.xlsx` as the file Claude
-builds and updates.
+**In Google Drive** the `.xlsx` opens in Google Sheets and saves to the same file, so never
+convert it. These links jump in desktop Excel but not there; the tabs along the bottom
+always work, in every app.
 
 This applies to the Screening "Fill in sheet" column and the Start Here "Sheets in this
 workbook" list.
@@ -343,9 +338,9 @@ Save as `<household_name> <year> Tax Organizer.xlsx` (or `Blank Tax Organizer
   the `location` form of "Internal links" (section 3): the cell value is the tab name,
   the hyperlink's `location` is the quoted tab name plus `!A1` (quoting rule applied, no
   leading hash), its `target` is empty, and `display` is the tab name. Then tell the person:
-  "Open the workbook in Excel, or in Google Sheets after File > Save as Google Sheets,
-  and click two sheet names on Start Here, for example Screening and Document Checklist.
-  Each should jump to that tab. If not, tell me; the tabs at the bottom always work."
+  "Open the workbook in Excel and click two sheet names on Start Here, for example
+  Screening and Document Checklist. Each should jump to that tab. In Google Drive, open it
+  as it is and use the tabs at the bottom."
 - Start Here shows names, not sheet ids, for every sheet link, and its "not
   included" lines are exactly the sheets Screening column E marks `(<tab>: not
   included)`.
@@ -371,9 +366,11 @@ changed province, an answer that should add a sheet) and has an organizer with e
 new build may add, drop or reorder questions, sheets, rows and columns, so **never map
 anything by row number or position**. Match by text, as below.
 
-1. **Keep the old file.** Read it; don't overwrite it until the new workbook passes the
-   section 6 checks. If the new file would take the old one's name, rename the old one
-   first to `<name> (before rebuild).xlsx`.
+1. **Keep the live file.** Build the new workbook as a working copy and pass the section 6
+   checks. Then save a backup **copy** of the live file as `<name> (before rebuild).xlsx`, and
+   put the new contents into the live file as section 8 says, so its name and link stay.
+   Never rename the live file. In a shared folder everyone with access can see the
+   backup: say so, and keep it until the person says to remove it.
 2. **Screening answers.** In the old Screening sheet, find the header row by its text
    (`Question`, `Answer`, `How many?`), then read each row's question text and answer.
    Match old to new by question text after normalizing both: fill the new question's
@@ -416,3 +413,56 @@ anything by row number or position**. Match by text, as below.
    sheets skipped because their layout changed, with what changed; **new questions that
    weren't in the old workbook** (ask them to answer these); old questions with no match.
 
+## 8. Updating the live organizer
+
+The `.xlsx` is the only live organizer. An update replaces the contents of that same
+file, so its link, sharing and history stay. Never convert it to a Google Sheet or
+suggest it. **Creating a file is never an update:** never save a second organizer and
+delete, trash or rename the first.
+
+1. **Find it.** The START HERE name, `.xlsx`, in the `Tax-<year>` root. If there are
+   several (a converted Google Sheet, a "(1)" copy), list them with their modified times
+   and ask which is live. A `(before rebuild)` copy is only a backup.
+2. **Check your tools before changing anything.** Can one replace the contents of an
+   existing file? Go by what the tool says it does: one that only creates files, or only
+   changes a file's name or details, can't.
+3. **If you can** (a local or synced folder, or a tool that replaces contents):
+   - Note the file's id or path, and its version marker if the tool gives one, or else
+     its modified time.
+   - Change a working copy, then recalculate and compare it (part 5).
+   - Write to the same id or path, passing the version marker. Without one, read the
+     modified time again just before writing. If the file changed, take the newer copy
+     and redo the change on it; never write over a newer version.
+   - Confirm it's the same file, still `.xlsx`, with no extra copy in the folder. A
+     modified time leaves a gap of a few seconds, so where the storage lists versions,
+     check that nobody saved one in between. If someone did, tell the person and add
+     those entries back.
+4. **If you can't** (a Google Drive connector that only creates files): change nothing in
+   the folder and say: "I can't update this file directly in Google Drive from here. I
+   haven't changed anything or made a copy. You can mark these rows yourself, or I can
+   give you an updated file to upload as a new version, which keeps your link and sharing."
+   - **About 10 cells or fewer:** list them by sheet and row ("Document Checklist, Form
+     T4: set Have it? to Yes"). Say that Files Received isn't refreshed this way.
+   - **More:** ask whether anyone edited the organizer since you read it (if so, start
+     again from the newest copy), then give the updated file with the same name. Google
+     Drive: right-click the `.xlsx` > File information > Manage versions > Upload new
+     version. Don't drag it into the folder as a new file; that can make a second copy.
+     OneDrive: upload it to the same folder with the same name and choose Replace.
+   - Mention once that a folder synced to their computer can be updated directly.
+5. **Compare before you write it or hand it over.** Saving with openpyxl clears the saved
+   result of every formula, so recalculate. Save the result in the same folder as its
+   input: LibreOffice rewrites relative file links when the folder differs. Against the
+   file you read, nothing may be lost: formulas, defined names, dropdowns, conditional
+   formatting, sheet links, Files Received links, typed answers and `Preparer:` comments.
+   If you can't recalculate, ask the person to open and save it once in Excel or Google
+   Sheets before sharing it.
+
+**An old converted Google Sheet.** Say: "I found two copies of your organizer: the Excel
+file and a Google Sheet. I recommend keeping the Excel file as the one live copy. I won't
+delete anything. I'll compare the answers in both and show you any differences first."
+With their yes, compare typed cells, Have it?, Notes, Files Received, Helpers, Questions
+from Preparer and comments. Carry over and list an answer only one copy has. Where both
+have different answers, show both and ask; storage shows when a file changed, not a cell,
+so never choose by date. Put the result in the `.xlsx` as above (if there is none, save
+one with conversion off), and check who can open it. Leave the Google Sheet alone; rename
+or delete it only if they ask, after they confirm their answers are in the `.xlsx`.

@@ -12,6 +12,8 @@ organizer. It started as a copy of the US organizer's harness.
 - `run_tests.py` lints every data file, builds a blank organizer, one all-Yes organizer
   per province module, a Quebec placeholder build and the example profile, then
   recalculates each in LibreOffice and checks the `build-workbook.md` section 6 rules.
+- `test_one_workbook.py` checks the one-live-workbook rules: no text tells people to convert
+  to a Google Sheet, and updates and rebuilds keep the same file and lose nothing.
 - `test_file_names.py` checks which document a file name counts for and when the folder check
   asks about it (`document-folder.md` Step D.2). `run_tests.py` runs it too.
 
