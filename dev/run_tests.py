@@ -251,6 +251,25 @@ TEXT_EXT = (".md", ".txt", ".json", ".yaml", ".yml") + IMAGE_EXT
 SIZE_LIMIT = 500 * 1024
 
 
+def upload_problems(plugins_dir):
+    """Claude's Customize > Plugins > Upload refuses a plugin description over 500 characters
+    and angle brackets in a SKILL.md description."""
+    bad = []
+    for name in sorted(os.listdir(plugins_dir)):
+        root = os.path.join(plugins_dir, name)
+        with open(os.path.join(root, ".claude-plugin", "plugin.json"), encoding="utf-8") as f:
+            n = len(json.load(f)["description"])
+        if n > 500:
+            bad.append(f"{name}: plugin description is {n} characters, over 500")
+        for dp, _, fs in os.walk(os.path.join(root, "skills")):
+            if "SKILL.md" in fs:
+                with open(os.path.join(dp, "SKILL.md"), encoding="utf-8") as f:
+                    front = f.read().split("---\n")[1]
+                if "<" in front or ">" in front:
+                    bad.append(f"{name}: angle brackets in the SKILL.md front matter")
+    return bad
+
+
 def lint_package():
     """Plugin directory policy for non-verified orgs: only text/JSON/YAML/images, and the
     files other than images at most 500 KiB together."""
@@ -270,6 +289,8 @@ def lint_package():
     print(f"  plugin size (non-image): {total / 1024:.1f} KiB of {SIZE_LIMIT // 1024} KiB")
     if total > SIZE_LIMIT:
         fail(f"package: non-image files total {total / 1024:.1f} KiB, over 500 KiB")
+    for b in upload_problems(os.path.join(B.ROOT, "..", "..", "..")):
+        fail("package: " + b)
     import format_json
     for p in format_json.files():
         with open(p, encoding="utf-8") as fh:
